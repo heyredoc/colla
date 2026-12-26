@@ -1,0 +1,1018 @@
+# 角色與道具的點陣圖。TUI 與網頁共用這一份。
+#
+# @pet 代號 名稱          一種動物，後面接調色盤與畫格
+# @say 甲|乙              偶爾會說的話
+# @prop 代號              一個道具
+# = 字元 #rrggbb          調色盤。s 是圍巾，顏色由成員自己選；. 是透明
+# + 畫格名稱              stand 站、walk 走路時換掉最下面幾列、sleep 睡覺
+#                         沒有 sleep 就用「收起腳、閉上眼」的 stand
+# @blink 甲乙 丙丁         眨眼時把字元甲換成乙、丙換成丁
+
+@pet leopardcat 石虎
+@say 喵嗷。|（磨爪子）
+@blink ea
+= a #c9985a
+= d #4f3522
+= w #f7eedb
+= e #221a14
+= E #221a14
+= n #c65f52
+= s #d8342c
++ stand
+.........d.......d
+.........dd.....dd
+.........dadwdwdad
+.dd......aadwdwdaa
+dad......aeawawaea
+ad.......aEwwwwwEa
+da.......awwwnwwwa
+ad.aaaaaaaawwwwwa.
+.daadaadaasssssss.
+.aaaaaaaadaaasaa..
+..adaadaaaadasa...
+..aaaaaaadaaaaa...
+..aaawwwwwwaaaa...
+..aa.aa...aa.aa...
+..dd.dd...dd.dd...
++ walk
+..aa.aa...aa.aa...
+.dd...dd.dd...dd..
++ sleep
+..................
+.........d......d.
+...aaaaaadd....dd.
+..adaadaaddwdwdwd.
+.aaaaaaadaadwdwdaa
+.aadaadaaaEEaaaEEa
+.aaaaaaadaawwnwwaa
+.daadaaaaaawwwwwa.
+..ddaaddaaddaaaa..
+
+@pet blackbear 黑熊
+@say 有蜂蜜嗎？|（抓抓背）
+@blink ek
+= b #3d4459
+= h #6c7591
+= m #c4a47a
+= w #f6f0de
+= e #f6f0de
+= k #1a1c24
+= s #d8342c
++ stand
+.........hh.....hh
+.........hbhhhhhbh
+.........hbbbbbbbh
+.........bbebbbebb
+...hhhhhhbbbbbbbbb
+..hbbbbbbbbmmmmmbb
+.hbbbbbbbbbmmkmmb.
+.hbbbbbbbbsssssss.
+.hbbbbbbbbwbbsbbw.
+.bbbbbbbbbwwbbbww.
+.bbbbbbbbbbwwwww..
+.bbbbbbbbbbbbbbb..
+.bbbbbbbbbbbbbbb..
+.bbb.bbb.bbb.bbb..
+.kkk.kkk.kkk.kkk..
++ walk
+.bbb.bbb.bbb.bbb..
+kkk...kkkkk...kkk.
++ sleep
+..................
+....hhhhh.........
+..hhbbbbbhhh...hh.
+.hbbbbbbbbbbhhhbbh
+.hbbbbbbbbbbbbbbbb
+.bbbbbbbbbbkkbbkkb
+.bbbbbbbbbbbmmkmmb
+.kkbbbbkkbbbmmmmb.
+
+@pet bluemagpie 藍鵲
+@say 嘎嘎！|（叼走一支筆）
+@blink eh
+= K #2c313d
+= h #59627a
+= b #2a62c4
+= L #6ea6ee
+= g #a9c0dc
+= w #f6f4ea
+= r #df4538
+= e #f0bd2d
+= s #d8342c
++ stand
+.............hhhK...
+............hKKKKK..
+............KKKeKKrr
+............KKKKKKr.
+...........bbKKKK...
+..........bbsssss...
+........bbLLbbgsg...
+.w....bbbLLLLbbgg...
+wwKbbbbbbLLLbbggg...
+.wwKbbKbbbbbbggg....
+...wwKbbK.bbggg.....
+...........r.r......
+...........r.r......
+..........rr.rr.....
++ walk
+...........r.r......
+..........r...r.....
+.........rr...rr....
++ sleep
+....................
+..........hhhKK.....
+.........hKKKKKK....
+.......bbbKKKhhKrr..
+.w...bbLLLbKKKKKr...
+wwKbbbLLLLLbssss....
+.wwKbbKbbbbbbggg....
+...wwKbbKbbbggg.....
+
+@pet pangolin 穿山甲
+@say （捲起來）|有螞蟻的味道。
+@blink ec
+= p #a5835b
+= q #5f4630
+= c #ecd0a8
+= e #221a14
+= E #221a14
+= k #3f2e21
+= s #d8342c
++ stand
+.......pqppp........
+.....pqpppqppp......
+....qpppqpppqppp....
+...pppqpppqpppqpp...
+..ppqpppqpppqpppep..
+..qpppqpppqpppqscEcc
+.pppqpppqpppqppscccc
+.pqpppqpppqpppqs.cck
+.ppppcccccccccccs...
+ppqp.cc.cc..cc.cc...
+qp...kk.kk..kk.kk...
++ walk
+qp...cc.cc..cc.cc...
+....kk...kkkk...kk..
++ sleep
+....................
+.......pppqpp.......
+.....pppqpppqpp.....
+....ppqpppqpppqp....
+....qpppccccqppp....
+....ppqcckkcppqp....
+....qpppcccccppp....
+.....pqpppqpppq.....
+
+@pet sikadeer 梅花鹿
+@say 呦——|（豎起耳朵）
+@blink eo
+= o #c5743a
+= w #fbf0d9
+= c #efd3a8
+= t #8a6847
+= e #221a14
+= E #221a14
+= n #3a2a20
+= k #3a2a20
+= s #d8342c
++ stand
+..........t.t...t.t
+..........ttt...ttt
+...........tt...tt.
+.........o.ooooo.o.
+.........oooooooooo
+..........oeoooeo..
+..........oEoooEo..
+..........occncco..
+.ww........ccccc...
+.woooooooosssssss..
+..owoowoowoooss....
+..ooowoowoowos.....
+..owoooowooooo.....
+..occcccccccoo.....
+..oo.oo...oo.oo....
+..oo.oo...oo.oo....
+..kk.kk...kk.kk....
++ walk
+..oo.oo...oo.oo....
+.oo...oo.oo...oo...
+.kk...kk.kk...kk...
++ sleep
+...................
+............t.t.t.t
+............ttt.ttt
+...ooooo...oooooooo
+..owoowoooo.oooooo.
+.oooowoowoo.EEooEE.
+.owoowooooossccncc.
+.wwccccccckkcccccc.
+
+@pet flyingsquirrel 飛鼠
+@say （從螢幕上滑過去）|要關燈了嗎？
+@blink ew
+= m #8c472b
+= l #c27a4d
+= w #fdf5e8
+= e #221a14
+= E #221a14
+= n #d4736a
+= k #4e2516
+= s #d8342c
++ stand
+..mm.......mm.....mm
+.mllm......mlmmmmmlm
+mllllm.....mmwwwwwmm
+mlmllm.....mwwwwwwwm
+mlmmllm....meewwweem
+mllmmlm....mEEwnwEEm
+.mlmmllm...mwwwwwwwm
+.mllmmlmmmmmmwwwwwm.
+..mlmmmmmmmmsssssss.
+..mllmmmmmmmmwwswm..
+...mlmmmmmmmmwwwwm..
+...mmmmmmmmmmwwwwm..
+....mmmmmmmmmwwwm...
+.....mmm.mm..mm.m...
+.....kkk.kk..kk.k...
++ walk
+.....mmm.mm..mm.m...
+....kkk...kkkk...k..
++ sleep
+....................
+.....mmmmmm.........
+...mmllllllmm.....mm
+..mlllmmmmllmmmmmmlm
+.mllmmmmmmmlmwwwwwwm
+.mlmmmmmmmmlmkkwwkkm
+.mlmmmmmmmmmmwwnwwwm
+..mmmmmmmmmmmmwwwwm.
+
+@pet taiwandog 台灣犬
+@say 汪！|（搖尾巴）
+@blink eb
+= b #4d433f
+= h #786a62
+= t #c9975c
+= e #f0b64a
+= k #1d1816
+= s #d8342c
++ stand
+.........b.....b..
+.........bb...bb..
+..bb.....bhbbbhb..
+.b..b....bbbbbbb..
+.b.......bbtbtbbb.
+.b.......bbebebbb.
+.bb......bbbtttttk
+..bb.....bbbttttt.
+..bbhhhhhbbbbbtt..
+..bbbbbbbsssssss..
+..bbbbbbbbbbsbb...
+..bbbbbbbbbbttb...
+..bbbbbbbbbbttb...
+..bb.bb...bb.bb...
+..tt.tt...tt.tt...
++ walk
+..bb.bb...bb.bb...
+.tt...tt.tt...tt..
+
+@pet orangecat 橘貓
+@say 喵。|（把杯子推下桌）
+@blink eo
+= o #e8923a
+= d #b9631f
+= w #fff4e2
+= e #2a2016
+= E #2a2016
+= n #d9695c
+= s #d8342c
++ stand
+..........o.....o.
+..........oo...oo.
+.oo.......odododo.
+o..o......ooooooo.
+o.........oeoooeo.
+do........oEoooEo.
+.oo..oooooowwnwwo.
+..dooodooodowwwoo.
+..oodooodoosssssss
+.ooodooodooodosoo.
+.ooodooodooodowwo.
+.ooodooodooodowwo.
+.ooowwwwwwwwoooo..
+..ooo.ooo.ooo.ooo.
+..www.www.www.www.
++ walk
+..ooo.ooo.ooo.ooo.
+.www...wwwww...www
+
+@pet capybara 水豚
+@say ……|（泡著）
+@blink ec
+= c #b08355
+= d #7f5a37
+= l #c99c6d
+= y #f0982d
+= g #3f8f4a
+= e #2a1d12
+= n #4b3321
+= s #d8342c
++ stand
+............g.....
+...........yyy....
+.........d.yyy..d.
+.........dlllllld.
+........lllllllll.
+...llllllcccccccc.
+..lllccccceccccece
+.lcccccccccccccccc
+.cccccccccccccccnn
+.cccccccccccccccnn
+.cccccccccsssssss.
+.ccccccccccccscc..
+.cccccccccccccc...
+.ddcccccccccddc...
+..dd.dd...dd.dd...
+..dd.dd...dd.dd...
++ walk
+..dd.dd...dd.dd...
+.dd...dd.dd...dd..
+
+@pet macaque 獼猴
+@say 吱！|（翻你的抽屜）
+@blink ep
+= g #92846a
+= h #b5a78a
+= p #eba890
+= e #2a1d18
+= E #2a1d18
+= n #a8604f
+= k #5c5140
+= s #d8342c
++ stand
+..gg.....hhhhh....
+.g..g...hhhhhhh...
+.g.....phgpgpghp..
+.g.....pgpppppgp..
+.g......gepppeg...
+.gg.....gEpppEg...
+..g.....gppnppg...
+..gg.hhhhgpppg....
+...gghhhhsssssss..
+...ghhhhhhhhshh...
+...ggggggggpppg...
+...gggggggggppg...
+...ggggggggggg....
+...gg.gg.gg.gg....
+...kk.kk.kk.kk....
++ walk
+...gg.gg.gg.gg....
+..kk...kkk...kk...
+
+@pet buffalo 水牛
+@say 哞——|慢慢來。
+@blink eg
+= g #747c8a
+= d #535a67
+= h #929aa8
+= c #e3d8bf
+= m #b9bdc6
+= e #1c1f25
+= k #30353e
+= s #d8342c
++ stand
+.......cc........cc.
+......cc..........cc
+......cc..........cc
+......ccc...gg...ccc
+.......cccgggggccc..
+........dggggggggd..
+...hhhhhdgegggegd...
+..hhhhhhggegggeg....
+.hgggggggggggggg....
+.gggggggggmmmmmg....
+dgggggggggmkmkmm....
+d.gggggggsssssssss..
+d.gggggggggggsgg....
+k.ggggggggggggg.....
+..ggg.gg..gg.ggg....
+..kkk.kk..kk.kkk....
++ walk
+..ggg.gg..gg.ggg....
+.kkk...kkkk...kkk...
+
+@pet boar 山豬
+@say 哼哼。|（拱桌子）
+@blink eb
+= b #6e5646
+= k #3d2e25
+= h #8b705d
+= p #d99a86
+= w #fff6e6
+= e #1c1410
+= s #d8342c
++ stand
+.....k.k.k........
+...kkkkkkkkk..k..k
+..khhhhhhhhkk.kk.k
+.bbbbbbbbbbbkbbbbk
+.bbbbbbbbbbbbebbeb
+kbbbbbbbbbbbbebbeb
+k.bbbbbbbbbbbbpppp
+..bbbbbbbbbbwbpkpk
+..bbbbbbbbbbwbpppp
+..bbbbbbbbbssssss.
+..bbbbbbbbbbbsbb..
+..bbbbbbbbbbbbb...
+..bb.bb...bb.bb...
+..kk.kk...kk.kk...
++ walk
+..bb.bb...bb.bb...
+.kk...kk.kk...kk..
+
+@pet civet 白鼻心
+@say 有水果嗎？|（聞聞）
+@blink ek
+= b #a8906e
+= h #c2ac8a
+= k #3b312b
+= w #fbf3e4
+= e #e8b94f
+= n #7a4a44
+= s #d8342c
++ stand
+..........k.....k.
+..........kk...kk.
+kk........kkkwkkk.
+.kk.......kkkwkkk.
+..kk......kekwkek.
+..kkk.....kwkwkwk.
+...bbb....kwwwwwk.
+....bbbbbbbkwnwk..
+....bhhhhhbsssssss
+....bhhhhhhbbbsb..
+....bbbbbbbbbbbb..
+....bbbbbbbbbbbb..
+....kkk......kkk..
+....kk.kk..kk.kk..
+....kk.kk..kk.kk..
++ walk
+....kk.kk..kk.kk..
+...kk...kkkk...kk.
+
+@pet otter 水獺
+@say 嘰！|（玩石頭）
+@blink eb
+= b #7d5c43
+= h #a37f5e
+= l #f0ddbd
+= d #523a29
+= e #1c1410
+= n #2a1c14
+= s #d8342c
++ stand
+....hh.....hh...
+....hbhhhhhbh...
+....bhhhhhhhb...
+...bhhhhhhhhhb..
+...bhehhhhhehb..
+...bllllnllllb..
+...bllllnllllb..
+....blllllllb...
+....sssssssss...
+....bbllllsbb...
+...bbllllllbbb..
+...bddllllddbb..
+...bbllllllbbb..
+b..bbllllllbb...
+bb.bbbllllbbb...
+.bbbbbb..bbbb...
+..bb.ddd.ddd....
++ walk
+.bbbbbb..bbbb...
+..b.ddd...ddd...
+
+@pet rabbit 兔子
+@say （抖鼻子）|（跺腳）
+@blink ec
+= c #d9b48c
+= d #b08a62
+= w #fff8ee
+= p #f0a8a0
+= e #2a1d18
+= E #2a1d18
+= n #d4736a
+= s #d8342c
++ stand
+.......cc....cc.
+.......cpc..cpc.
+.......cpc..cpc.
+.......cpc..cpc.
+.......cpc..cpc.
+.......cccccccc.
+.......cecccec..
+.......cEcccEcc.
+.......cpwnwpcc.
+...cccccwwwwwc..
+..ccccccsssssss.
+.wcccccccccsc...
+wwcccccccccwwc..
+.wccccccccwwwc..
+..dccccccccccc..
+..dddd....cc.cc.
++ walk
+..dddd...cc...cc
+
+@pet redpanda 小貓熊
+@say （舉起雙手）|有竹葉嗎？
+@blink er
+= r #b9532a
+= l #e5a065
+= w #fff4e4
+= k #3a221a
+= e #1a100c
+= E #1a100c
+= n #1a100c
+= s #d8342c
++ stand
+.........rr.....rr
+.rr......rwrrrrrwr
+rrrr.....rrrrrrrrr
+llll.....rwwrrrwwr
+rrrr.....rwerrrewr
+rrrr.....rrErrrErr
+llll.....rwwwnwwwr
+rrrr..rrrrwwnnnwwr
+.rrrrrrrrrrwwwwwr.
+..rrrrrrrsssssssss
+...rrrrrrrrrrsrr..
+...rrrrrrrrkkkkr..
+...kkkkkkkkkkkk...
+...kk.kk...kk.kk..
+...kk.kk...kk.kk..
++ walk
+...kk.kk...kk.kk..
+..kk...kk.kk...kk.
+
+@pet koala 無尾熊
+@say 再五分鐘。|（抱住桌腳）
+@blink eg
+= g #a3aab5
+= h #c3c9d1
+= d #7b828d
+= w #fafafa
+= e #1c1f24
+= n #2a2d33
+= s #d8342c
++ stand
+.ggg.......ggg..
+ghwwg.....gwwhg.
+gwwwggggggwwwwg.
+gwwggggggggwwgg.
+.ggggggggggggg..
+...geggggggeg...
+...ggggnngggg...
+...ggggnngggg...
+...hhggnnggh....
+....ghhhhhg.....
+...sssssssss....
+...gghwwwsgg....
+..ggghwwwhggg...
+..gdghwwwhgdg...
+..ggghwwwhggg...
+...gggggggggg...
+...ddd....ddd...
++ walk
+...gggggggggg...
+..ddd......ddd..
+
+@pet fox 狐狸
+@say 嗷嗚？|（繞圈圈）
+@blink eo
+= o #e2722c
+= d #b4521a
+= w #fff6ea
+= k #35231c
+= e #221610
+= E #221610
+= n #221610
+= s #d8342c
++ stand
+..........k.....k.
+..........ok...ko.
+.ooo......ooo.ooo.
+ooooo.....ooooooo.
+oooooo....oeoooeo.
+woooooo...oEoooEo.
+wwooooo...wwooowww
+.wwoooo....wwwww..
+..wwooooooo.wnw...
+...ooooooosssssss.
+....oooooooowsw...
+....ooooooooowwo..
+....ooooooooowwo..
+....oo.oo..oo.oo..
+....kk.kk..kk.kk..
++ walk
+....oo.oo..oo.oo..
+...kk...kkkk...kk.
+
+@pet owl 貓頭鷹
+@say 咕——|（轉頭看後面）
+@blink yl kd
+= b #8d6a49
+= d #5f442d
+= l #d6b98f
+= y #f5c33b
+= k #1b1410
+= n #d98b2b
+= s #d8342c
++ stand
+.d..........d.
+.dd........dd.
+.dbd......dbd.
+.dbbbbbbbbbbd.
+.bllllbbllllb.
+.blyyyllyyylb.
+.blykynnykylb.
+.blyyynnyyylb.
+.bllllnnllllb.
+.ssssssssssss.
+dblblllslllbbd
+ddblldlldllbdd
+ddbllllllllbdd
+ddblldlldllbdd
+.dbllllllllbd.
+..dbbbbbbbbd..
+...nn....nn...
+..nnn....nnn..
++ walk
+...nn....nn...
+.nnn......nnn.
+
+@pet nightheron 夜鷺
+@say 呱。|（一動也不動）
+@blink rk
+= k #2f3d5e
+= h #52658f
+= g #a3b0c0
+= w #f7f6f0
+= r #d93a32
+= b #23262e
+= y #e9b23a
+= s #d8342c
++ stand
+......kkkkk.....
+.....kkhkkkkk...
+....kkkkkkkkkk..
+....kkkkrkkkbbb.
+....kkwwwwwbbbbb
+....kkwwwwwwg...
+...sssssssss....
+...kkkkwwwswwg..
+..kkkkgggwwwwg..
+..kkkgggggwwwg..
+.kkkggggggwwwg..
+.kkgggggggwwwg..
+.kggggggggwwg...
+..ggggggwwgg....
+...gg..y..y.....
+.......y..y.....
+......yy.yy.....
++ walk
+......y....y....
+.....yy...yy....
+
+@pet spoonbill 黑面琵鷺
+@say （左右掃一掃）|（曬翅膀）
+@blink ek
+= w #f6f7f3
+= g #b4c0c6
+= y #f0d27a
+= k #333743
+= h #6a7180
+= e #f3f3f3
+= s #d8342c
++ stand
+........gwwg........
+.......gwwwkk.......
+.......gwwkekk......
+.......gwwkkkkk.....
+.......gwwg.kkkk....
+.......gwwg...kkk...
+......gyyyg...khkk..
+......sssss...khhk..
+...gggwwwsw...khhk..
+.gggwwwwwswg...kk...
+ggwwwwwwwwwg........
+gwwwwggwwwwg........
+.gggwwwggwwg........
+...gggwwwwg.........
+.....ggkgk..........
+.......k.k..........
+.......k.k..........
+......kk.kk.........
++ walk
+.......k.k..........
+......k...k.........
+.....kk...kk........
+
+@pet pheasant 帝雉
+@say （踱步）|（理羽毛）
+@blink ek
+= k #2b3358
+= h #4a5899
+= w #f3f3ef
+= r #d63a35
+= b #d8c79a
+= e #f3f3ef
+= g #6b6f7a
+= s #d8342c
++ stand
+..............kkk...
+.............krrrk..
+.............rrerbb.
+.............krrrb..
+.............kkkk...
+............sssss...
+w..........hkkksk...
+kww.....hhhkkkkskk..
+.kkww.hhhkkkkkkkkk..
+..kkkwwkkkwwkkkkkk..
+....kkkwwkkkwwkkk...
+......kkkkkkkkkkk...
+.........kkkkkk.....
+..........g..g......
+..........g..g......
+.........gg.gg......
++ walk
+..........g..g......
+.........g....g.....
+........gg...gg.....
+
+@pet duckling 小鴨
+@say 呱呱呱！|（跟在你後面）
+@blink ey
+= y #f7cf46
+= d #dba92a
+= l #fce78f
+= o #ef8a2c
+= e #2a2012
+= E #2a2012
+= s #d8342c
++ stand
+.....yyyyy....
+....ylyyyyy...
+....yyyyeyy...
+....yyyyEyyooo
+....yyyyyyooo.
+.....yyyyyy...
+d...sssssss...
+yd.dyyyyysyy..
+yyyyyyddyyyyy.
+.yyyyddddyyyy.
+.yyyyyddyyyyy.
+..yyyyyyyyyy..
+...dyyyyyyd...
+.....o..o.....
+....oo.oo.....
++ walk
+....o....o....
+...oo...oo....
+
+@pet treefrog 樹蛙
+@say 嘓嘓。|（黏在螢幕上）
+@blink yg
+= g #57b347
+= d #3a8534
+= l #8ed36b
+= w #f4f8e4
+= y #f3c63c
+= k #1d2415
+= o #ee8f3c
+= s #d8342c
++ stand
+...yyy....yyy...
+..ykky...ykkyy..
+..yyyygggyyyyg..
+..gggggggggggg..
+.ggggggggggggggg
+.gkggggggggggkg.
+.ggkkkkkkkkkkgg.
+.sssssssssssss..
+.gglwwwwwwsllg..
+dgglwwwwwwwlggd.
+ddggwwwwwwwggdd.
+.ddd.gg..gg.ddd.
+.ooo.oo..oo.ooo.
++ walk
+.dd..gg..gg..dd.
+ooo..oo..oo..ooo
+
+@pet turtle 烏龜
+@say 不急。|（縮進殼裡）
+@blink ec
+= g #6f8f4a
+= d #4a6332
+= b #a88545
+= q #7c5f2f
+= c #b8c86f
+= e #1d2415
+= y #e8c75a
+= s #d8342c
++ stand
+......qqqqqq........
+....qqbbqqbbqq......
+...qbbbqbbqbbbq.....
+..qbbqqqbbqqqbbq....
+..qbbqbbbbbbqbbq.ccc
+.qqqqqbbbbbbqqqqscec
+.qbbbqqbbbbqqbbqsccc
+.qyyyyyyyyyyyyyqscc.
+..dddddddddddddcc...
+c.ccc..ccc.ccc......
+...cc...cc..cc......
++ walk
+c.ccc..ccc.ccc......
+..cc...cc...cc......
+
+@pet beetle 獨角仙
+@say 嗡——|（推開一顆果凍）
+@blink er
+= r #8f4a2b
+= d #5c2d1a
+= h #c97c50
+= k #3a1a10
+= e #f8e6b8
+= s #d8342c
++ stand
+...............d..dd
+...............dd.d.
+...............dddd.
+................dd..
+.....hhhhh...d..dd..
+...hhrrrrrr..dddd...
+..hrrrrrrrdrr.dd....
+.hrrrrrrrrdrrrdd....
+.rrrrrrrrrdsrrrer...
+.rrrrrrrrrdsrrrrr...
+.drrrrrrrrdsrrrr....
+..dddddddddddddd....
+..k..k..k...k..k....
+.k..k...k...k...k...
++ walk
+..k.k...k...k.k.....
+.k...k..k...k..k....
+
+@prop egg
+= o #e9e2cf
+= d #b9ad90
+= s #d8342c
+= w #fffaf0
++ stand
+....oooo....
+...owwooo...
+..owwooooo..
+..owooosso..
+.oowoooooooo
+.oossoooooo.
+.oooooooosoo
+.ooooosooooo
+.dooooooood.
+..dooooood..
+...dddddd...
+
+@prop heart
+= r #e23b46
+= p #ff9aa0
++ stand
+.rr.rr.
+rpprrrr
+rprrrrr
+.rrrrr.
+..rrr..
+...r...
+
+@prop laptop
+= g #8d979c
+= d #3d464b
+= c #9fe0c8
++ stand
+.ddddd
+.dcccd
+.dcccd
+.ddddd
+gggggg
+
+@prop box
+= b #c08a4a
+= d #8a5c2b
+= t #e8d3a0
++ stand
+bbbtbbb
+bbbtbbb
+ddddddd
+bbbbbbb
+bbbbbbb
+
+@prop cookie
+= g #2f8f4e
+= l #6fc27c
+= d #1c5c31
+= w #f3f6e6
++ stand
+dgggggd
+.ggggg.
+.glwwg.
+.gwwwg.
+.gwwlg.
+.ggggg.
+dgggggd
+
+@prop crumb
+= g #d9a441
+= d #8f6420
++ stand
+.gg.
+gggd
+.dd.
+
+@prop alert
+= r #d8342c
++ stand
+rr
+rr
+rr
+..
+rr
+
+@prop zed
+= z #7f8f98
++ stand
+zzzzz
+...z.
+..z..
+.z...
+zzzzz
+
+@prop note
+= n #2a62c4
++ stand
+..nn
+..n.
+..n.
+nnn.
+nn..
+
+@prop server
+= d #39434a
+= g #5d6a72
+= k #222a2f
+= a #39434a
++ stand
+dddddddddddddddd
+dggggggggggggggd
+dgkkkkkkkkggaagd
+dggggggggggggggd
+dgkkkkkkkkggaagd
+dggggggggggggggd
+dgkkkkkkkkggaagd
+dggggggggggggggd
+dgkkkkkkkkggaagd
+dggggggggggggggd
+dgggkgkgkgkgkggd
+dggggggggggggggd
+dddddddddddddddd
+.ddd........ddd.
+
+@prop plant
+= g #2f8f4e
+= l #6fc27c
+= d #1c5c31
+= p #b5623c
+= q #8a4527
++ stand
+......l...g...
+.gg..ll..gg...
+.lgg.lg.ggl.g.
+..lgglg.gl.gg.
+g..lgggggdggl.
+ggl.dggdggdl..
+.lggddgdgdd...
+...lgddgdd..g.
+....dgddg.ggl.
+.....dddggl...
+...qqqqqqqq...
+...pppppppp...
+....pppppp....
+....pppppp....
+....qppppq....
+
+@prop star
+= y #f0bd2d
++ stand
+..y..
+..y..
+yyyyy
+..y..
+..y..

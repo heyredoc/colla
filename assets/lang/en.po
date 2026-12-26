@@ -1,0 +1,3493 @@
+# English for colla. One entry per text: msgid is the original, msgstr the translation.
+#
+# {}      an argument, in order. {0}, {1} pick one by number, so the order can change.
+# {0|file|files}   one or many, depending on argument 0.
+# To add a language, copy this file, translate every msgstr (Poedit works), and add it to src/lang.rs.
+msgid ""
+msgstr ""
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+
+#: src/boxinit.rs
+msgid "用法：colla box -- 指令"
+msgstr "Usage: colla box -- COMMAND"
+
+msgid "無法開啟沙箱的出口：{}"
+msgstr "Could not open the sandbox's way out: {}"
+
+msgid "無法執行 {}：{}"
+msgstr "Could not run {}: {}"
+
+
+#: src/check.rs
+msgid "請先安裝 podman"
+msgstr "Install podman first"
+
+msgid "沙箱映像 {} 已經存在。"
+msgstr "The sandbox image {} already exists."
+
+msgid "找不到映像 {0}，請先執行 podman pull {0}"
+msgstr "Image {0} not found. Run podman pull {0} first"
+
+msgid "建立沙箱映像 {}，第一次需要幾分鐘……"
+msgstr "Building the sandbox image {}. The first time takes a few minutes…"
+
+msgid "建立失敗。連不到外部網路時，請在設定檔用 image 指定公司內部的映像"
+msgstr "The build failed. Without internet access, set image in the config file to one from inside the company"
+
+msgid "接著執行 colla check。"
+msgstr "Next, run colla check."
+
+msgid "[可以]"
+msgstr "[ok]"
+
+msgid "[不行]"
+msgstr "[no]"
+
+msgid "環境"
+msgstr "Environment"
+
+msgid "：請先安裝"
+msgstr ": install it first"
+
+msgid "交換區 {}{}"
+msgstr "Exchange folder {}{}"
+
+msgid "：不存在或不能寫入"
+msgstr ": missing or not writable"
+
+msgid "請先補齊上面的項目"
+msgstr "Fix the items above first"
+
+msgid "沙箱映像 {}"
+msgstr "Sandbox image {}"
+
+msgid "請先執行 colla setup"
+msgstr "Run colla setup first"
+
+msgid "限制 CPU 與記憶體"
+msgstr "Limits on CPU and memory"
+
+msgid "限制 CPU 與記憶體：系統沒有開放給一般帳號，工作仍可執行"
+msgstr "Limits on CPU and memory: not available to normal accounts here. Jobs can still run"
+
+msgid "\n隔離測試（會用到約 2 次簡短對話）"
+msgstr "\nIsolation test (uses about 2 short prompts)"
+
+msgid "檔案沒有所在資料夾"
+msgstr "The file has no parent folder"
+
+msgid "在沙箱裡使用 CLI：{}"
+msgstr "The CLI works in the sandbox: {}"
+
+msgid "CLI 在沙箱裡不能用，先不要接派工。常見原因：沒有登入、管理員停用背景執行，或主機不在 allow_hosts 裡"
+msgstr "The CLI does not work in the sandbox, so do not take jobs yet. Usual causes: not logged in, background use turned off by an admin, or a host missing from allow_hosts"
+
+msgid "在沙箱裡使用 CLI"
+msgstr "The CLI works in the sandbox"
+
+msgid "    登入檔移除後 CLI 無法繼續（{}），改用另一種方式"
+msgstr "    The CLI cannot go on once its login file is removed ({}), trying another way"
+
+msgid "執行指令：{}"
+msgstr "run a command: {}"
+
+msgid "測試沒有跑完，還不能判斷。請再執行一次 colla check"
+msgstr "The test did not finish, so there is no verdict. Run colla check again"
+
+msgid "派工執行的指令讀不到登入檔"
+msgstr "Commands run by a job cannot read the login file"
+
+msgid "讀不到 CLI 的記憶體"
+msgstr "The CLI's memory cannot be read"
+
+msgid "       請管理員執行：sysctl -w kernel.yama.ptrace_scope=1"
+msgstr "       Ask an admin to run: sysctl -w kernel.yama.ptrace_scope=1"
+
+msgid "連不到白名單以外的網站"
+msgstr "Only sites on the allow list can be reached"
+
+msgid "專案裡的外掛、hook 和 MCP 不會執行"
+msgstr "Plugins, hooks and MCP servers in the project do not run"
+
+msgid "無法保留這一版 CLI"
+msgstr "Could not keep this version of the CLI"
+
+msgid "隔離測試沒有通過。在修正之前，只接需要你親自核准的唯讀提問"
+msgstr "The isolation test failed. Until it is fixed, you only get read-only questions that you approve yourself"
+
+msgid "\n通過。之後派工都會用這一版 CLI，它自動更新後也不受影響。"
+msgstr "\nPassed. Jobs will use this version of the CLI, even after it updates itself."
+
+
+#: src/cli/doctor.rs
+msgid "  好    {}"
+msgstr "  ok    {}"
+
+msgid "  要改  {}\n        {}"
+msgstr "  fix   {}\n        {}"
+
+msgid "  －    {}"
+msgstr "  -     {}"
+
+msgid "設定檔"
+msgstr "Config file"
+
+msgid "讀得懂"
+msgstr "Readable"
+
+msgid "請檢查 {}"
+msgstr "Check {}"
+
+msgid "沒有 git"
+msgstr "git is missing"
+
+msgid "看改動、合併和派工都需要它"
+msgstr "It is needed for changes, merging and jobs"
+
+msgid "合併時的身分是 {}"
+msgstr "Merges are made as {}"
+
+msgid "git 還不知道你是誰，沒辦法合併"
+msgstr "git does not know who you are, so it cannot merge"
+
+msgid "git config --global user.name 名字，再設定 git config --global user.email 信箱"
+msgstr "git config --global user.name NAME, then git config --global user.email EMAIL"
+
+msgid "這個資料夾是 git repo，可以開獨立副本"
+msgstr "This folder is a git repo, so agents can get their own copy"
+
+msgid "這個資料夾不是 git repo，agent 只能直接在裡面改"
+msgstr "This folder is not a git repo, so agents can only edit it directly"
+
+msgid "沒有找到 agent CLI"
+msgstr "No agent CLI found"
+
+msgid "裝好 Claude Code、Codex、Cursor 之類的 CLI 就會出現。自己的程式寫在設定檔的 [[agents]]"
+msgstr "Install Claude Code, Codex, Cursor or another CLI and it shows up here. Add your own programs under [[agents]] in the config file"
+
+msgid "{}（colla start {}）"
+msgstr "{} (colla start {})"
+
+msgid "Claude Code 的設定裡還是改名前的 crew signal"
+msgstr "The Claude Code settings still use the old name, crew signal"
+
+msgid "把 ~/.claude/settings.json 裡的 crew signal 改成 colla signal"
+msgstr "Change crew signal to colla signal in ~/.claude/settings.json"
+
+msgid "\n終端機"
+msgstr "\nTerminal"
+
+msgid "全彩"
+msgstr "Full color"
+
+msgid "用 256 色，會選最接近的顏色。確定支援全彩的話，可以設定 export COLLA_COLOR=truecolor"
+msgstr "256 colors, so the closest ones are used. If you are sure that it has full color, set export COLLA_COLOR=truecolor"
+
+msgid "複製和桌面通知會穿過 tmux"
+msgstr "Copying and desktop notifications get through tmux"
+
+msgid "tmux 會告訴 colla 你有沒有在看"
+msgstr "tmux tells colla whether you are looking"
+
+msgid "tmux 不會告訴 colla 你有沒有在看，通知會比較晚"
+msgstr "tmux does not tell colla whether you are looking, so notifications come later"
+
+msgid "在 ~/.tmux.conf 加上 set -s focus-events on"
+msgstr "Add this to ~/.tmux.conf: set -s focus-events on"
+
+msgid "GNU screen 不會轉送桌面通知，只會響鈴"
+msgstr "GNU screen does not pass desktop notifications on, it only rings the bell"
+
+msgid "TERM 是 {}。桌面通知要終端機支援 OSC 9 或 OSC 777，不支援時只會響鈴"
+msgstr "TERM is {}. Desktop notifications need OSC 9 or OSC 777. Without them, only the bell rings"
+
+msgid "\n部門"
+msgstr "\nDepartment"
+
+msgid "都沒問題"
+msgstr "Everything looks good"
+
+msgid "有 {} 項要改"
+msgstr "{} {0|thing|things} to fix"
+
+msgid "這台電腦沒有 hub，colla 就是一個人用。要和同事共用，請管理員執行 deploy/install.sh"
+msgstr "This computer has no hub, so colla runs just for you. To share with coworkers, ask an admin to run deploy/install.sh"
+
+msgid "連得到 hub"
+msgstr "The hub is reachable"
+
+msgid "沒有權限連到 hub"
+msgstr "You are not allowed to connect to the hub"
+
+msgid "請管理員把你加進 colla 群組：sudo usermod -aG colla 你的帳號，再重新登入"
+msgstr "Ask an admin to add you to the colla group: sudo usermod -aG colla YOUR_ACCOUNT, then log in again"
+
+msgid "連不上 hub：{}"
+msgstr "Cannot reach the hub: {}"
+
+msgid "請管理員看 systemctl status colla-hub"
+msgstr "Ask an admin to check systemctl status colla-hub"
+
+msgid "沒有 podman，不能替同事執行工作。自己的 agent 不受影響"
+msgstr "No podman, so you cannot run jobs for coworkers. Your own agents are not affected"
+
+msgid "通過隔離測試，可以替同事執行工作"
+msgstr "Passed the isolation test, so you can run jobs for coworkers"
+
+msgid "還沒通過隔離測試，不會自動接同事的工作（colla setup，再 colla check）"
+msgstr "Not through the isolation test yet, so coworkers' jobs are not taken automatically (colla setup, then colla check)"
+
+
+#: src/cli/mine.rs
+msgid "可以填 y、n、選項的編號，或 enter、up、down、esc"
+msgstr "Use y, n, the number of an option, or enter, up, down, esc"
+
+msgid "{}要由本人決定。請他在 colla 的畫面上操作"
+msgstr "{} is up to the person. Ask them to do it on the colla screen"
+
+msgid "node 中斷了"
+msgstr "The node stopped"
+
+msgid "沒有編號 {} 的 agent。colla ls 可以看到全部"
+msgstr "There is no agent number {}. colla ls lists them all"
+
+msgid "沒有 agent。用 colla start claude \"要做的事\" 開工，或執行 colla 打開畫面"
+msgstr "No agents. Start one with colla start claude \"what to do\", or run colla to open the screen"
+
+msgid "改 {}  "
+msgstr "changed {}  "
+
+msgid "     額度用完了"
+msgstr "     out of quota"
+
+msgid "（y）"
+msgstr " (y)"
+
+msgid "（n）"
+msgstr " (n)"
+
+msgid "還在找這台電腦上有哪些 agent（登入 shell 跑得比較久），請過一下再試一次"
+msgstr "Still looking for the agents on this computer (your login shell takes a while). Try again in a moment"
+
+msgid "沒有 {}。這台電腦上可以用的是：{}"
+msgstr "There is no {}. On this computer you can use: {}"
+
+msgid "沒有 {}"
+msgstr "There is no {}"
+
+msgid "還沒寫要說什麼"
+msgstr "Write what you want to say"
+
+msgid "「{}」正在等人回答，先用 colla peek {} 看它在問什麼"
+msgstr "“{}” is waiting for an answer. Use colla peek {} to see what it asks"
+
+msgid "「{}」已經結束了"
+msgstr "“{}” has ended"
+
+msgid "回答 agent 的問題"
+msgstr "Answering an agent"
+
+msgid "「{}」現在沒有在問問題（{}）"
+msgstr "“{}” is not asking anything right now ({})"
+
+msgid "它問的不是選擇題，先用 colla peek {} 看它在問什麼"
+msgstr "It is not a multiple choice question. Use colla peek {} to see what it asks"
+
+msgid "沒有 {} 這個選項。可以選的是：\n{}"
+msgstr "There is no option {}. You can choose:\n{}"
+
+msgid "{} 「{}」在等人回答"
+msgstr "{} “{}” is waiting for an answer"
+
+msgid "{} {} 改 {}"
+msgstr "{} {}, changed {}"
+
+msgid "時間到了，還沒做完"
+msgstr "Time is up and it is not done yet"
+
+msgid "工作編號要像 #18"
+msgstr "Job numbers look like #18"
+
+msgid "填 colla ls 裡的編號，或派工的 #編號"
+msgstr "Use a number from colla ls, or #NUMBER for a job"
+
+msgid "後面還有，太長了沒有顯示"
+msgstr "There is more, too long to show"
+
+msgid "合併改動"
+msgstr "Merging changes"
+
+msgid "「{}」還在做事。先用 colla wait {} 等它停下來"
+msgstr "“{}” is still working. Use colla wait {} to wait for it first"
+
+msgid "丟掉改動"
+msgstr "Discard changes"
+
+
+#: src/cli/mod.rs
+msgid "顯示說明"
+msgstr "Show help"
+
+msgid "參數"
+msgstr "Arguments"
+
+msgid "選項"
+msgstr "Options"
+
+msgid "用法："
+msgstr "Usage: "
+
+msgid "指令"
+msgstr "Commands"
+
+msgid "crew 改名為 colla 了，設定和紀錄都搬過來了"
+msgstr "crew is now called colla. Your settings and history came along"
+
+msgid "已經在 colla 裡面了。按 Ctrl+B 再按空白鍵可以找指令"
+msgstr "You are already inside colla. Press Ctrl+B, then Space, to find a command"
+
+msgid "可以選的是 {}"
+msgstr "You can choose {}"
+
+msgid "重新打開 agent 之後就會用了"
+msgstr "Agents know it the next time they start"
+
+msgid "已停止"
+msgstr "Stopped"
+
+msgid "沒有在執行"
+msgstr "It is not running"
+
+msgid "\n把上面的內容合併到 ~/.claude/settings.json。只有在 colla 裡執行的 Claude Code 才會回報。"
+msgstr "\nMerge the text above into ~/.claude/settings.json. Only Claude Code running inside colla reports back."
+
+msgid "已放進 {}"
+msgstr "Written to {}"
+
+msgid "改名前的 crew 還在背景執行，裡面的 agent 也還在。\n先執行 colla stop 結束它，再打開 colla，設定和紀錄就會搬過來"
+msgstr "crew, the old name of colla, is still running with your agents in it.\nRun colla stop to end it, then open colla again. Your settings and history will come along"
+
+msgid "無法啟動 node"
+msgstr "Could not start the node"
+
+msgid "node 沒有啟動，請看 {}"
+msgstr "The node did not start. See {}"
+
+msgid "node 沒有回應"
+msgstr "The node does not answer"
+
+msgid "連不上 hub"
+msgstr "Cannot reach the hub"
+
+msgid "#{} 已派出"
+msgstr "#{} sent"
+
+msgid "#{} 已取消"
+msgstr "#{} was cancelled"
+
+msgid "待命中"
+msgstr "on hold"
+
+msgid "目前沒有工作"
+msgstr "There are no jobs"
+
+msgid "捐贈池"
+msgstr "the pool"
+
+msgid "（{}）"
+msgstr " ({})"
+
+msgid "找不到 #{}"
+msgstr "There is no #{}"
+
+msgid "\n{}\n\n同意：colla approve {}　婉拒：colla decline {} 原因"
+msgstr "\n{}\n\nTo agree: colla approve {}   To decline: colla decline {} REASON"
+
+msgid "已連上 hub"
+msgstr "connected to the hub"
+
+msgid "一個人用，沒有連到部門"
+msgstr "on your own, not connected to a department"
+
+msgid "{}，{}"
+msgstr "{}, {}"
+
+msgid "agent：{} 個，{} 個等你"
+msgstr "agents: {}, {} waiting for you"
+
+msgid "沙箱映像：{}"
+msgstr "sandbox image: {}"
+
+msgid "已建立"
+msgstr "built"
+
+msgid "還沒建立（colla setup）"
+msgstr "not built yet (colla setup)"
+
+msgid "隔離測試：{} 通過，用 {} 幫同事執行"
+msgstr "isolation test: passed {}, coworkers' jobs use {}"
+
+msgid "隔離測試：{} 沒有通過"
+msgstr "isolation test: failed {}"
+
+msgid "隔離測試：還沒做（colla check）"
+msgstr "isolation test: not done yet (colla check)"
+
+msgid "全天"
+msgstr "all day"
+
+msgid "{} 點到 {} 點"
+msgstr "{}:00 to {}:00"
+
+msgid "捐贈：每週 {} 件，{}，本週剩 {} 件"
+msgstr "donating: {} {0|job|jobs} a week, {}, {} left this week"
+
+msgid "捐贈：沒有開啟"
+msgstr "donating: off"
+
+msgid "專案 {}：{}"
+msgstr "project {}: {}"
+
+msgid "公開的 skill：{}"
+msgstr "shared skills: {}"
+
+msgid "核准工作"
+msgstr "Approving a job"
+
+msgid "請填件數，或 off"
+msgstr "Give a number of jobs, or off"
+
+msgid "只有管理員可以這麼做。管理員在啟動 hub 時用 --admin 指定"
+msgstr "Only admins can do this. Admins are set with --admin when the hub starts"
+
+msgid "{}\n（5 分鐘內有效，只能用一次）"
+msgstr "{}\n(valid for 5 minutes, works once)"
+
+msgid "提醒：沒有指定 --admin，就沒有人能設定 repo 權限"
+msgstr "Note: without --admin, nobody can set who may use which repo"
+
+
+#: src/demo/agent.rs
+msgid "細心"
+msgstr "Careful"
+
+msgid "快手"
+msgstr "Quick"
+
+msgid "示範用的模擬 agent，不會連到任何 AI"
+msgstr "A simulated agent for the demo. It is not connected to any AI"
+
+msgid "在 {} 裡工作"
+msgstr "working in {}"
+
+msgid "這裡不是示範的專案，所以我什麼都不會改。"
+msgstr "This is not the demo project, so I will not change anything."
+
+msgid "想一想"
+msgstr "Thinking"
+
+msgid "額度用完了"
+msgstr "Usage limit reached"
+
+msgid "（示範用的訊息）"
+msgstr "(a message for the demo)"
+
+msgid "要等到下個月，或請同事的 agent 接著做。"
+msgstr "Wait until next month, or ask a coworker's agent to carry on."
+
+msgid "改 {}"
+msgstr "Edit {}"
+
+msgid "我是模擬的，不會真的照你說的做。我把這句話記在 docs/notes.md，\n讓你看得到改動怎麼更新。"
+msgstr "I am simulated, so I do not really do what you say. I wrote your sentence into docs/notes.md\nso you can see how changes update."
+
+msgid "查詢用量"
+msgstr "Looking up your usage"
+
+msgid "這個月的用量"
+msgstr "Usage this month"
+
+msgid "（示範用的數字）"
+msgstr "(numbers made up for the demo)"
+
+msgid "用了 {}%，剩下 {}%"
+msgstr "{}% used, {}% left"
+
+msgid "真的 agent 會用你自己的登入，顯示官方提供的數字。"
+msgstr "A real agent uses your own login and shows its provider's numbers."
+
+msgid "讀 {}"
+msgstr "Read {}"
+
+msgid "找 uart_init 的呼叫端，在 src/main.c"
+msgstr "Find what calls uart_init, in src/main.c"
+
+msgid "baud 不能是 0，也不能超過時脈的 1/16。成功時回傳 0。"
+msgstr "baud must not be 0 or above 1/16 of the clock. Returns 0 on success."
+
+msgid "新增 {}"
+msgstr "Add {}"
+
+msgid "## 鮑率\n\n`uart_init()` 的第二個參數，例如 `uart_init(&u, 115200u)`。"
+msgstr "## Baud rate\n\nThe second argument of `uart_init()`, for example `uart_init(&u, 115200u)`."
+
+msgid "要執行這個指令嗎？"
+msgstr "Do you want to run this command?"
+
+msgid "執行"
+msgstr "Yes"
+
+msgid "執行，以後都不再問"
+msgstr "Yes, and don't ask again"
+
+msgid "不要執行"
+msgstr "No"
+
+msgid "測試中"
+msgstr "Testing"
+
+msgid "通過"
+msgstr "passed"
+
+msgid "（模擬的結果，沒有真的編譯）"
+msgstr "(a simulated result, nothing was compiled)"
+
+msgid "好，不跑測試。"
+msgstr "Okay, no tests."
+
+msgid "做完了。uart_init() 可以指定鮑率，太大或是 0 會回傳錯誤。"
+msgstr "Done. uart_init() takes a baud rate, and returns an error if it is 0 or too high."
+
+msgid "我也補了測試，README 也寫了用法。"
+msgstr "I also added a test and described it in the README."
+
+msgid "做完了。uart_init() 多了 baud 參數，呼叫的地方也改好了。"
+msgstr "Done. uart_init() has a baud argument, and its callers are updated."
+
+msgid "改動可以點「看改動」來看。"
+msgstr "Click “Changes” to see what changed."
+
+msgid "合併 {}"
+msgstr "Merge {}"
+
+msgid "衝突解決了，相同的地方留下我這一份的寫法。現在可以再合併一次。"
+msgstr "The conflict is solved. Where both changed the same lines, mine stayed. You can merge again now."
+
+msgid "沒有合併成功。可以在終端機自己看看。"
+msgstr "The merge did not work. You can take a look in a terminal."
+
+msgid "enter 確定 · esc 取消"
+msgstr "enter to confirm · esc to cancel"
+
+
+#: src/demo/mod.rs
+msgid "麻糬"
+msgstr "Mochi"
+
+msgid "阿熊"
+msgstr "Bruno"
+
+msgid "小藍"
+msgstr "Indigo"
+
+msgid "鱗鱗"
+msgstr "Pebble"
+
+msgid "韌體部"
+msgstr "Firmware"
+
+msgid "hub：{}"
+msgstr "hub: {}"
+
+msgid "node：{}"
+msgstr "node: {}"
+
+msgid "把 uart 的鮑率改成參數"
+msgstr "Make the uart baud rate a parameter"
+
+msgid "{} 沒有啟動"
+msgstr "{} did not start"
+
+msgid "# uart-fw\n\n示範用的小專案。\n"
+msgstr "# uart-fw\n\nA small project for the demo.\n"
+
+msgid "檢查 MISRA C 規則"
+msgstr "Checks the MISRA C rules"
+
+msgid "計算每個中斷的時間預算"
+msgstr "Works out the time budget of each interrupt"
+
+msgid "示範需要 git"
+msgstr "The demo needs git"
+
+msgid "git {} 失敗"
+msgstr "git {} failed"
+
+msgid "有 {} 件等我核准"
+msgstr "{} waiting for approval"
+
+msgid "幫 {} 跑 #{} {}"
+msgstr "running #{1} for {0}: {2}"
+
+msgid "找 {}"
+msgstr "Search {}"
+
+msgid "找檔案 {}"
+msgstr "Find files {}"
+
+msgid "跑 {}"
+msgstr "Run {}"
+
+msgid "照說明改好了，make test 全部通過。（示範內容）"
+msgstr "Changed as described, and make test passes. (demo content)"
+
+msgid "在 src/uart.c 的 uart_init()，UART_RTO 設成 32 個 bit time。\n鮑率 115200 時大約是 278 µs，之後沒收到新資料就會觸發。"
+msgstr "In uart_init() in src/uart.c. UART_RTO is set to 32 bit times.\nAt 115200 baud that is about 278 µs. It fires when no new data arrives within that time."
+
+msgid "用的是 CRC-32，多項式 0x04C11DB7，初始值全為 1，結果有反轉。\n計算範圍是映像標頭之後的全部內容。"
+msgstr "It is CRC-32 with polynomial 0x04C11DB7, all ones as the start value, and a reflected result.\nIt covers everything after the image header."
+
+msgid "我看過相關的檔案了，重點在 src/uart.c 的初始化順序。（這是示範模式的固定回答）"
+msgstr "I looked at the files. What matters is the order of setup in src/uart.c. (a fixed answer in the demo)"
+
+msgid "早，我今天要把 uart 的 timeout 查完"
+msgstr "Morning! Today I want to get to the bottom of the uart timeout"
+
+msgid "{} 個 agent 在跑"
+msgstr "{} {0|agent|agents} running"
+
+msgid "那個我之前也遇過，多半是 FIFO 水位的設定"
+msgstr "I ran into that too. It is usually the FIFO threshold"
+
+msgid "RX timeout 是在哪裡設定的？"
+msgstr "Where is the RX timeout set?"
+
+msgid "把 spi driver 裡的 magic number 換成巨集"
+msgstr "Replace magic numbers in spi driver with macros"
+
+msgid "幫 CRC 檢查補上單元測試"
+msgstr "Add unit tests for the CRC check"
+
+msgid "至少包含空映像、最後一個位元組錯誤，以及長度不是 4 的倍數。"
+msgstr "Cover at least an empty image, a wrong last byte, and a length that is not a multiple of 4."
+
+msgid "@{} 我派了一件給你，方便的時候看一下"
+msgstr "@{} I sent you a job. Have a look when you have a moment"
+
+msgid "RX timeout 的單位是什麼？"
+msgstr "What unit is the RX timeout in?"
+
+msgid "CRC 用的是哪一種多項式？"
+msgstr "Which polynomial does the CRC use?"
+
+msgid "整理 gpio 初始化，把重複的設定抽成表格"
+msgstr "Turn the repeated gpio setup into a table"
+
+msgid "收到，謝謝"
+msgstr "Got it, thanks"
+
+
+#: src/hub/core.rs
+msgid "我們部門"
+msgstr "Our department"
+
+msgid "訊息太長，請分成幾則"
+msgstr "The message is too long. Split it into a few"
+
+msgid "沒有「{}」這個頻道"
+msgstr "There is no channel “{}”"
+
+msgid "頻道名稱只能用文字、數字、. _ -，最多 40 個字"
+msgstr "Channel names can only have letters, digits and . _ - (up to 40)"
+
+msgid "{} 建立了這個頻道"
+msgstr "{} created this channel"
+
+msgid "找不到成員 {}，請他先開過一次 colla"
+msgstr "{} is not a member yet. Ask them to open colla once"
+
+msgid "repo 名稱只能用文字、數字、. _ -"
+msgstr "Repo names can only have letters, digits and . _ -"
+
+msgid "已移除 repo {}"
+msgstr "Removed repo {}"
+
+msgid "{} 的成員：{}"
+msgstr "Members of {}: {}"
+
+msgid "{} 的 Cursor 帳號設為 {}"
+msgstr "{}'s Cursor account is now {}"
+
+msgid "找不到成員 {}"
+msgstr "There is no member {}"
+
+msgid "{} 還在線上，請先把他移出系統群組"
+msgstr "{} is still online. Remove them from the system group first"
+
+msgid "已移除 {}"
+msgstr "Removed {}"
+
+msgid "只有管理員可以這麼做"
+msgstr "Only admins can do this"
+
+msgid "請寫下要做什麼"
+msgstr "Write what needs to be done"
+
+msgid "內容太長，請把細節放在檔案或 skill 裡"
+msgstr "That is too long. Put the details in a file or a skill"
+
+msgid "{} 還沒登記。請管理員執行：colla admin repo {} 成員…"
+msgstr "{} is not set up in the department yet. Ask an admin to run: colla admin repo {} MEMBERS…"
+
+msgid "你沒有 {} 的權限"
+msgstr "You are not allowed to use {}"
+
+msgid "改檔的工作要選一個專案"
+msgstr "To edit files, choose a project"
+
+msgid "不能派給自己，直接開一個 agent 就好"
+msgstr "You cannot send a job to yourself. Just start an agent"
+
+msgid "{} 沒有 {} 的權限"
+msgstr "{} is not allowed to use {}"
+
+msgid "{} 沒有公開 skill「{}」"
+msgstr "{} does not share the skill “{}”"
+
+msgid "捐贈池只能附上自己的 skill"
+msgstr "Jobs for the pool can only use your own skills"
+
+msgid "{} 派工給捐贈池：{}（#{}）"
+msgstr "{} sent the pool a job: {} (#{})"
+
+msgid "{} 派工給 {} 的 agent：{}（#{}）"
+msgstr "{} sent {}'s agent a job: {} (#{})"
+
+msgid "沒有說明原因"
+msgstr "no reason given"
+
+msgid "{} 婉拒：{}"
+msgstr "{} declined: {}"
+
+msgid "{} 婉拒了 #{}「{}」：{}"
+msgstr "{} declined #{} “{}”: {}"
+
+msgid "這件已經開始了，請先取消"
+msgstr "It has already started. Cancel it first"
+
+msgid "只有派工者、執行者或管理員可以取消"
+msgstr "Only the sender, the person running it, or an admin can cancel"
+
+msgid "{} 取消"
+msgstr "cancelled by {}"
+
+msgid "執行者的 node 中斷，工作沒有做完"
+msgstr "The other node went away and the job was not finished"
+
+msgid "執行者斷線，重新排隊"
+msgstr "the person running it went offline, so it is back in the queue"
+
+msgid "動到 {} 個檔案"
+msgstr "{} {0|file|files} changed"
+
+msgid "{}：改好了，動到 {} 個檔案，等 {} 檢查"
+msgstr "{}: done, {} {1|file|files} changed, waiting for {} to check"
+
+msgid "{}：做完了，沒有改動檔案"
+msgstr "{}: done, no files changed"
+
+msgid "{}：沒有完成，{}"
+msgstr "{}: not finished, {}"
+
+msgid "#{} 結束了，可以派出"
+msgstr "#{} has ended, so this can be sent"
+
+msgid "超過 {} 分鐘"
+msgstr "Took longer than {} minutes"
+
+
+#: src/hub/db.rs
+msgid "資料庫版本 {} 比這支程式新，請更新 colla"
+msgstr "The database is version {}, newer than this program. Update colla"
+
+
+#: src/hub/mod.rs
+msgid "無法建立 {}"
+msgstr "Could not create {}"
+
+msgid "無法開啟資料庫"
+msgstr "Could not open the database"
+
+msgid "找不到帳號 {}"
+msgstr "There is no account {}"
+
+msgid "連線 {}：{}"
+msgstr "connection {}: {}"
+
+msgid "hub 已啟動：{}"
+msgstr "hub started: {}"
+
+msgid "{} 已經有程式在使用"
+msgstr "Another program is already using {}"
+
+msgid "無法移除舊的 {}"
+msgstr "Could not remove the old {}"
+
+msgid "uid {} 不能寫入用量"
+msgstr "uid {} may not write usage"
+
+msgid "已更新用量"
+msgstr "Usage updated"
+
+msgid "版本不同（hub 是 {}，你的是 {}），請更新 colla"
+msgstr "The versions differ (the hub has {}, you have {}). Update colla"
+
+msgid "只有示範模式可以指定名字"
+msgstr "Only demo mode can choose a name"
+
+msgid "查不到 uid {}"
+msgstr "There is no uid {}"
+
+msgid "第一則訊息必須是 hello"
+msgstr "The first message must be hello"
+
+msgid "定期檢查失敗：{}"
+msgstr "Regular check failed: {}"
+
+msgid "你在別的地方開了新的 node"
+msgstr "You opened a new node somewhere else"
+
+msgid "這個 hub 沒有開啟網頁（啟動時要加 --web）"
+msgstr "This hub has no web page (start it with --web)"
+
+msgid "處理訊息失敗：{}"
+msgstr "Could not handle a message: {}"
+
+
+#: src/hub/web.rs
+msgid "無法使用 {}"
+msgstr "Could not use {}"
+
+msgid "網頁停止：{}"
+msgstr "The web page stopped: {}"
+
+msgid "網頁：{}"
+msgstr "web page: {}"
+
+msgid "讀不到 {}"
+msgstr "Could not read {}"
+
+msgid "已產生自簽憑證 {}，瀏覽器第一次會跳出警告"
+msgstr "Made a self-signed certificate {}. Browsers warn about it the first time"
+
+msgid "這個頁面只給部門成員看。"
+msgstr "This page is only for members of the department."
+
+msgid "這個 hub 沒有開放辦公室螢幕頁。"
+msgstr "This hub has no page for the office screen."
+
+msgid "這個連結已經用過或過期了。"
+msgstr "This link has been used or has expired."
+
+
+#: src/node/agent.rs
+msgid "找不到 {}。請先安裝並登入，或在設定檔的 [agent] program 指定位置"
+msgstr "{} not found. Install it and log in first, or set program under [agent] in the config file"
+
+msgid "程式沒有所在資料夾"
+msgstr "The program has no parent folder"
+
+msgid "複製 CLI 失敗"
+msgstr "Could not copy the CLI"
+
+
+#: src/node/agents.rs
+msgid "終端機"
+msgstr "Terminal"
+
+
+#: src/node/cli/mod.rs
+msgid "跑指令"
+msgstr "Run a command"
+
+msgid "找文字"
+msgstr "Search"
+
+msgid "用工具"
+msgstr "Use a tool"
+
+msgid "寫 {}"
+msgstr "Write {}"
+
+msgid "刪 {}"
+msgstr "Delete {}"
+
+msgid "看資料夾 {}"
+msgstr "List {}"
+
+msgid "用 {}"
+msgstr "Use {}"
+
+
+#: src/node/cli/opencode.rs
+msgid "{} 格式不正確"
+msgstr "{} is not in the right format"
+
+msgid "OpenCode 的登入檔內容不正確"
+msgstr "OpenCode's login file is not valid"
+
+msgid "{} 的登入快過期了。先開 opencode 隨便問一句，它會自己更新"
+msgstr "The login for {} is about to expire. Open opencode and ask it anything, and it renews itself"
+
+
+#: src/node/config.rs
+msgid "設定檔內容不正確"
+msgstr "The config file is not valid"
+
+msgid "[agent] 要寫成一個區塊"
+msgstr "[agent] must be a section"
+
+
+#: src/node/job.rs
+msgid "無法執行 {}"
+msgstr "Could not run {}"
+
+msgid "指令失敗"
+msgstr "the command failed"
+
+msgid "專案裡的 {} 已經有「{}」，不必另外附上；內容不同的話請先改名"
+msgstr "{} in the project already has “{}”, so there is no need to add it. If it is a different one, rename it first"
+
+msgid "{} 不是 git repo，或還沒有任何 commit"
+msgstr "{} is not a git repo, or has no commits yet"
+
+msgid "colla：派工當下的內容"
+msgstr "colla: files as they were when the job was sent"
+
+msgid "找不到派工當下的內容"
+msgstr "The files saved when the job was sent are missing"
+
+msgid "無法建立 {}，請確認交換區的權限"
+msgstr "Could not create {}. Check the permissions of the exchange folder"
+
+msgid "無法設定權限（需要 acl 套件）"
+msgstr "Could not set permissions (needs the acl package)"
+
+msgid "{} 不是一般檔案"
+msgstr "{} is not a normal file"
+
+msgid "{} 太大"
+msgstr "{} is too big"
+
+msgid "交換區不屬於派工者 {}"
+msgstr "The exchange folder does not belong to the sender {}"
+
+msgid "skill 名稱不正確"
+msgstr "The skill has an invalid name"
+
+msgid "skill「{}」的內容和派工時不同"
+msgstr "The skill “{}” is not the same as when the job was sent"
+
+msgid "有兩個同名的 skill「{}」"
+msgstr "Two skills are called “{}”"
+
+msgid "讀不到筆記 {}"
+msgstr "Could not read the note {}"
+
+msgid "結果裡出現執行者的登入憑證，已擋下"
+msgstr "The result contained login secrets of the person running it, so it was blocked"
+
+msgid "\n…（完整內容只交給派工者）"
+msgstr "\n… (only the sender gets the full text)"
+
+msgid "整理結果"
+msgstr "Collecting the result"
+
+msgid "改檔的工作一定有專案"
+msgstr "A job that edits files always has a project"
+
+msgid "程式碼包不完整"
+msgstr "The code bundle is incomplete"
+
+msgid "程式碼包的內容不正確"
+msgstr "The code bundle is not valid"
+
+msgid "{}\n- {}（colla 示範）\n"
+msgstr "{}\n- {} (colla demo)\n"
+
+msgid "這是同事 {} 派來的工作，在一份獨立的副本裡進行。"
+msgstr "This job comes from a coworker, {}. You are working in a separate copy."
+
+msgid "只需要回答問題，不要修改任何檔案。"
+msgstr "Only answer the question. Do not change any files."
+
+msgid "直接修改檔案就好，不必 commit，也不能 push。"
+msgstr "Just edit the files. There is no need to commit, and you cannot push."
+
+msgid "完成後用幾句話說明改了什麼、怎麼驗證，以及還有什麼沒做完。"
+msgstr "When you are done, say in a few sentences what you changed, how to verify it, and what is still open."
+
+msgid "請使用這些 skill：{}"
+msgstr "Use these skills: {}"
+
+msgid "/notes 裡有這台電腦的主人整理的筆記，可以參考。"
+msgstr "/notes has notes from the owner of this computer that you can consult."
+
+msgid "無法整理結果：{}"
+msgstr "Could not collect the result: {}"
+
+msgid "無法整理結果"
+msgstr "Could not collect the result"
+
+msgid "無法寫入 {}"
+msgstr "Could not write {}"
+
+msgid "#{} 沒有完成：{}"
+msgstr "#{} was not finished: {}"
+
+msgid "#{} 有回答了"
+msgstr "#{} has an answer"
+
+msgid "#{} 做完了，沒有改動檔案"
+msgstr "#{} is done, no files changed"
+
+msgid "派工時沒有專案"
+msgstr "The job was sent without a project"
+
+msgid "#{} 改了 {} 個檔案，放在 {} 的 branch {}"
+msgstr "#{} changed {} {1|file|files}. The result is in {}, branch {}"
+
+msgid "無法取回結果"
+msgstr "Could not fetch the result"
+
+msgid "結果不是從派工的內容改的"
+msgstr "The result does not start from the files that were sent"
+
+
+#: src/node/mod.rs
+msgid "node 已啟動：{}"
+msgstr "node started: {}"
+
+msgid "{}\n\n由 {} 完成（colla）"
+msgstr "{}\n\nWritten by {} (colla)"
+
+msgid "還沒選要用哪個 agent"
+msgstr "Choose an agent first"
+
+msgid "工作內容太長。先存成檔案，再請 agent 讀那個檔案"
+msgstr "The task is too long. Save it as a file and ask the agent to read it"
+
+msgid "{}：{}"
+msgstr "{}: {}"
+
+msgid "改動留在 branch {}，之後可以用 git merge {} 合併"
+msgstr "The changes stay on branch {}. Merge them later with git merge {}"
+
+msgid "副本還留在 {}：{}"
+msgstr "The copy is still in {}: {}"
+
+msgid "#{} 沒有帶專案"
+msgstr "#{} has no project"
+
+msgid "#{} 還沒做完"
+msgstr "#{} is not finished yet"
+
+msgid "#{} 沒有留下改動"
+msgstr "#{} left no changes"
+
+msgid "你還沒登記專案 {}"
+msgstr "You have not added the project {}"
+
+msgid "它直接改在原本的資料夾裡，不需要合併"
+msgstr "It works directly in the original folder, so there is nothing to merge"
+
+msgid "agent 在等我回答"
+msgstr "an agent is waiting for my answer"
+
+msgid "不在座位"
+msgstr "away"
+
+msgid "和 hub 的連線中斷了"
+msgstr "The connection to the hub was lost"
+
+msgid "#{} 的結果取不回來：{}"
+msgstr "Could not fetch the result of #{}: {}"
+
+msgid "連不上 hub，等連線恢復後再試"
+msgstr "The hub cannot be reached. Try again once it is back"
+
+msgid "#{} 準備失敗：{}"
+msgstr "Could not prepare #{}: {}"
+
+msgid "#{}：有 {} 個未追蹤的檔案沒有帶出去：{}（需要的話先 git add）"
+msgstr "#{}: {} untracked {1|file was|files were} left out: {} (git add them if they are needed)"
+
+msgid "我的沙箱還沒準備好（colla setup）"
+msgstr "My sandbox is not ready yet (colla setup)"
+
+msgid "內容和核准時不同，或現在不接工作"
+msgstr "This is not what was approved, or jobs are not taken right now"
+
+msgid "準備中"
+msgstr "Preparing"
+
+msgid "node 的版本不同，請執行 colla stop 後再開一次"
+msgstr "The node has a different version. Run colla stop, then open colla again"
+
+msgid "已儲存。通過隔離測試（colla check）之後，才會開始接捐贈池的工作"
+msgstr "Saved. Jobs from the pool start once you pass the isolation test (colla check)"
+
+msgid "#{} 已經不需要核准了"
+msgstr "#{} no longer needs approval"
+
+msgid "#{} 已經不需要回覆了"
+msgstr "#{} no longer needs an answer"
+
+msgid "已移除專案 {}"
+msgstr "Removed the project {}"
+
+msgid "同事派工給你時，可以指定用「{}」"
+msgstr "Coworkers can now ask for “{}” when they send you a job"
+
+msgid "「{}」不再公開"
+msgstr "“{}” is no longer shared"
+
+msgid "連不上 hub，這個動作沒有送出"
+msgstr "The hub cannot be reached, so this was not sent"
+
+msgid "專案名稱只能用文字、數字、. _ -"
+msgstr "Project names can only have letters, digits and . _ -"
+
+msgid "找不到筆記 {}"
+msgstr "There is no note {}"
+
+msgid "已登記專案 {}"
+msgstr "Added the project {}"
+
+msgid "已登記專案 {0}。要派工給別人，還需要管理員執行：colla admin repo {0} 成員…"
+msgstr "Added the project {0}. Before you can send it to others, an admin has to run: colla admin repo {0} MEMBERS…"
+
+msgid "你還沒登記專案 {}：colla share project {} 路徑"
+msgstr "You have not added the project {}: colla share project {} PATH"
+
+msgid "這個 agent 做的不是 {} 這個專案"
+msgstr "This agent is not working on the project {}"
+
+
+#: src/node/policy.rs
+msgid "還沒通過隔離測試"
+msgstr "has not passed the isolation test yet"
+
+msgid "現在不在開放時段"
+msgstr "outside the hours I offer"
+
+msgid "本週的件數用完了"
+msgstr "this week's jobs are used up"
+
+msgid "正在處理另一件"
+msgstr "busy with another job"
+
+msgid "我還沒通過隔離測試（colla check），目前只接唯讀提問"
+msgstr "I have not passed the isolation test yet (colla check), so I only take read-only questions"
+
+
+#: src/node/proxy.rs
+msgid "查不到位址"
+msgstr "address not found"
+
+msgid "代理伺服器沒有正確回應"
+msgstr "the proxy gave an invalid answer"
+
+msgid "代理伺服器拒絕連線"
+msgstr "the proxy refused the connection"
+
+
+#: src/node/sandbox.rs
+msgid "CLI 結束代碼 {}"
+msgstr "The CLI exited with code {}"
+
+msgid "（沙箱擋下的主機：{}）"
+msgstr " (hosts blocked by the sandbox: {})"
+
+msgid "無法執行 podman"
+msgstr "Could not run podman"
+
+msgid "額度用完了：{}"
+msgstr "Out of quota: {}"
+
+msgid "連不上模型：{}"
+msgstr "The model cannot be reached: {}"
+
+msgid "專案裡的 {} 是捷徑，基於安全不執行"
+msgstr "{} in the project is a symlink, so it was not run, to be safe"
+
+msgid "無法準備沙箱的啟動程式"
+msgstr "Could not prepare the program that starts the sandbox"
+
+
+#: src/node/session.rs
+msgid "沒有 {} 這個資料夾"
+msgstr "There is no folder {}"
+
+msgid "無法建立終端機"
+msgstr "Could not create a terminal"
+
+msgid "只同意這一次"
+msgstr "just this once"
+
+msgid "拒絕"
+msgstr "no"
+
+msgid "「{}」這次沒有「{}」的選項，請直接點要選的那一個"
+msgstr "This time “{}” has no option for “{}”. Click the one you want"
+
+msgid "「{}」的畫面已經變了，請再看一次它在問什麼"
+msgstr "The screen of “{}” has changed. Look again at what it asks"
+
+
+#: src/node/skills.rs
+msgid "skill 名稱不正確：{}"
+msgstr "Invalid skill name: {}"
+
+msgid "有兩個不同的「{}」：{} 和 {}，請先改名"
+msgstr "There are two different “{}”: {} and {}. Rename one first"
+
+msgid "找不到 skill「{}」"
+msgstr "There is no skill “{}”"
+
+msgid "{} 不是一般檔案，不能放在 skill 裡"
+msgstr "{} is not a normal file, so it cannot be part of a skill"
+
+msgid "skill 太大（上限 {} 個檔案、{} MB）"
+msgstr "The skill is too big (at most {} files and {} MB)"
+
+msgid "{} 沒有 SKILL.md"
+msgstr "{} has no SKILL.md"
+
+
+#: src/node/store.rs
+msgid "{} 內容不正確"
+msgstr "{} is not valid"
+
+
+#: src/node/trees.rs
+msgid "無法執行 git"
+msgstr "Could not run git"
+
+msgid "git 指令失敗"
+msgstr "the git command failed"
+
+msgid "這個資料夾不在 git repo 裡，不能開獨立副本"
+msgstr "This folder is not in a git repo, so it cannot have a separate copy"
+
+msgid "這個 repo 還沒有任何 commit，先 commit 一次才能開獨立副本"
+msgstr "This repo has no commits yet. Commit once before making a separate copy"
+
+msgid "目前沒有在任何 branch 上，先切到一個 branch 才能開獨立副本"
+msgstr "You are not on a branch. Switch to one before making a separate copy"
+
+msgid "同名的副本太多了，換一個名稱"
+msgstr "Too many copies have the same name. Choose another"
+
+msgid "{} 有 {} 個還沒 commit 的改動，沒有帶進副本"
+msgstr "{} has {} uncommitted {1|change|changes} that did not go into the copy"
+
+msgid "副本裡還沒有 submodule，需要的話執行 git submodule update --init"
+msgstr "Submodules are not in the copy yet. If you need them, run git submodule update --init"
+
+msgid "這個資料夾不在 git repo 裡，看不到改動"
+msgstr "This folder is not in a git repo, so changes cannot be shown"
+
+msgid "這個 repo 還沒有任何 commit"
+msgstr "This repo has no commits yet"
+
+msgid "找不到 {}，可能已經合併過了"
+msgstr "{} not found. It may already be merged"
+
+msgid "目前沒有在任何 branch 上"
+msgstr "You are not on a branch"
+
+msgid "git 還不知道你是誰。先執行 git config --global user.name 名字，再設定 user.email"
+msgstr "git does not know who you are. Run git config --global user.name NAME, then set user.email"
+
+msgid "沒辦法 commit：{}"
+msgstr "Could not commit: {}"
+
+msgid "目前沒有在任何 branch 上，先切到要合併進去的 branch"
+msgstr "You are not on a branch. Switch to the one you want to merge into"
+
+msgid "{} 目前在 {}，先切回 {} 再合併"
+msgstr "{} is on {}. Switch back to {}, then merge"
+
+msgid "沒有新的改動"
+msgstr "Nothing new to merge"
+
+msgid "{} 個檔案合併到 {} 了"
+msgstr "Merged {} {0|file|files} into {}"
+
+msgid "和 {} 有衝突，已經還原"
+msgstr "There is a conflict with {}. Everything is back as it was"
+
+msgid "{} 有還沒 commit 的改動，合併會蓋掉它。先 commit 或 stash 再試一次"
+msgstr "{} has uncommitted changes that the merge would overwrite. Commit or stash them, then try again"
+
+msgid "合併失敗"
+msgstr "The merge failed"
+
+
+#: src/proto.rs
+msgid "大廳"
+msgstr "lobby"
+
+msgid "唯讀"
+msgstr "read-only"
+
+msgid "改檔"
+msgstr "edit"
+
+msgid "待辦"
+msgstr "To do"
+
+msgid "等核准"
+msgstr "Approval"
+
+msgid "執行中"
+msgstr "Running"
+
+msgid "完成"
+msgstr "Done"
+
+msgid "待命"
+msgstr "on hold"
+
+msgid "等對方上線"
+msgstr "waiting for them to come online"
+
+msgid "還沒有人能接"
+msgstr "nobody can take it yet"
+
+msgid "等機器空位"
+msgstr "waiting for a free slot"
+
+msgid "等執行者回來"
+msgstr "waiting for them to come back"
+
+msgid "已回答"
+msgstr "answered"
+
+msgid "待檢查"
+msgstr "to review"
+
+msgid "沒有改動"
+msgstr "no changes"
+
+msgid "失敗"
+msgstr "failed"
+
+msgid "已取消"
+msgstr "cancelled"
+
+msgid "等你"
+msgstr "Needs you"
+
+msgid "做完了"
+msgstr "Finished"
+
+msgid "閒置"
+msgstr "Idle"
+
+msgid "已結束"
+msgstr "Ended"
+
+msgid "（沒有內容）"
+msgstr "(empty)"
+
+
+#: src/sys.rs
+msgid "查不到目前的 Linux 帳號"
+msgstr "Could not find the current Linux account"
+
+msgid "不到 1 分"
+msgstr "under 1 min"
+
+msgid "{} 分"
+msgstr "{} min"
+
+msgid "{} 時"
+msgstr "{} h"
+
+msgid "{} 時 {} 分"
+msgstr "{} h {} min"
+
+msgid "{} 天"
+msgstr "{} {0|day|days}"
+
+msgid "剛剛"
+msgstr "just now"
+
+msgid "{}前"
+msgstr "{} ago"
+
+msgid "找不到登入檔 {}，請先登入 {}"
+msgstr "Login file {} not found. Log in to {} first"
+
+msgid "登入檔必須在家目錄裡"
+msgstr "The login file must be inside your home folder"
+
+msgid "沒有這個資料夾：{}"
+msgstr "There is no such folder: {}"
+
+msgid "{} 不是 git repo 的最上層"
+msgstr "{} is not the top folder of a git repo"
+
+
+#: src/tui/dialog.rs
+msgid "名稱只能用文字、數字、. _ -，最多 40 個字"
+msgstr "Names can only have letters, digits and . _ - (up to 40)"
+
+msgid "其他資料夾"
+msgstr "Another folder"
+
+msgid "捐贈池（{} 人開放中，不用等同意）"
+msgstr "The pool ({} open now, no approval needed)"
+
+msgid "{}（{}）"
+msgstr "{} ({})"
+
+msgid "在線上"
+msgstr "online"
+
+msgid "不在，等他上線"
+msgstr "away, starts when they are back"
+
+msgid "名稱"
+msgstr "Name"
+
+msgid "例如 uart 或 bring-up。大家都看得到"
+msgstr "For example uart or bring-up. Everyone can see it"
+
+msgid "建立頻道"
+msgstr "New channel"
+
+msgid "建立"
+msgstr "Create"
+
+msgid "只有自己看得到"
+msgstr "Only you see it"
+
+msgid "改名"
+msgstr "Rename"
+
+msgid "原因"
+msgstr "Reason"
+
+msgid "可以不填。會顯示在頻道和看板上"
+msgstr "Optional. It shows in the channel and on the board"
+
+msgid "婉拒 {} 的 #{}"
+msgstr "Decline #{1} from {0}"
+
+msgid "婉拒"
+msgstr "Decline"
+
+msgid "{} 點"
+msgstr "{}:00"
+
+msgid "兩個時間一樣，代表全天開放"
+msgstr "The same time twice means all day"
+
+msgid "{} 件"
+msgstr "{} {0|job|jobs}"
+
+msgid "捐出用量"
+msgstr "Donate"
+
+msgid "開放後，捐贈池的工作不用你同意，直接在沙箱裡執行"
+msgstr "When on, jobs from the pool run in the sandbox without asking you"
+
+msgid "不開放"
+msgstr "Off"
+
+msgid "開放"
+msgstr "On"
+
+msgid "每週幾件"
+msgstr "Per week"
+
+msgid "用完後要等下週一"
+msgstr "Once used up, it waits for next Monday"
+
+msgid "從幾點"
+msgstr "From"
+
+msgid "到幾點"
+msgstr "Until"
+
+msgid "捐出我的用量"
+msgstr "Donate my quota"
+
+msgid "儲存"
+msgstr "Save"
+
+msgid "家目錄裡還沒登記的 git repo"
+msgstr "git repos in your home folder that are not added yet"
+
+msgid "要和部門登記的 repo 名稱一樣，例如 uart-fw"
+msgstr "Must match the repo name used in the department, such as uart-fw"
+
+msgid "資料夾"
+msgstr "Folder"
+
+msgid "這個專案在部門電腦上的位置，要是 git repo"
+msgstr "Where the project is on the department computer. It must be a git repo"
+
+msgid "登記專案"
+msgstr "Add project"
+
+msgid "登記"
+msgstr "Add"
+
+msgid "同事派工給你時可以指定使用，但看不到內容"
+msgstr "Coworkers can use them in jobs for you, but cannot read them"
+
+msgid "公開 skill"
+msgstr "Share skills"
+
+msgid "不要"
+msgstr "Never mind"
+
+msgid "工作"
+msgstr "Task"
+
+msgid "Enter 開始，Alt+Enter 換行。不寫也可以，開好再跟它說"
+msgstr "Enter starts, Alt+Enter adds a line. You can also leave it empty and talk to it later"
+
+msgid "交給"
+msgstr "Give to"
+
+msgid "選好幾個就各做一份，做完再比較哪一份好"
+msgstr "Choose several and each does its own version, so you can compare"
+
+msgid "專案"
+msgstr "Project"
+
+msgid "執行 colla 的資料夾、登記過的專案，以及家目錄裡的 git repo"
+msgstr "The folder you ran colla in, your projects, and git repos in your home folder"
+
+msgid "在這個資料夾裡執行"
+msgstr "Runs in this folder"
+
+msgid "獨立副本"
+msgstr "Copy"
+
+msgid "在自己的 git worktree 裡改，不會動到你正在改的檔案"
+msgstr "Works in its own git worktree, so files you are editing are left alone"
+
+msgid "不填就用工作的第一行"
+msgstr "Uses the first line of the task when empty"
+
+msgid "其他程式"
+msgstr "Other"
+
+msgid "填了就改用它，例如 claude --model opus"
+msgstr "Runs this instead, for example claude --model opus"
+
+msgid "開工"
+msgstr "New agent"
+
+msgid "開始"
+msgstr "Start"
+
+msgid "Enter 送出，Alt+Enter 換行。會附上檔名和這一行"
+msgstr "Enter sends, Alt+Enter adds a line. The file name and this line are included"
+
+msgid "Enter 送出，Alt+Enter 換行"
+msgstr "Enter sends, Alt+Enter adds a line"
+
+msgid "{}　要它怎麼改？"
+msgstr "{}: what should change?"
+
+msgid "對「{}」說"
+msgstr "Tell “{}”"
+
+msgid "送出"
+msgstr "Send"
+
+msgid "內容"
+msgstr "Text"
+
+msgid "改派 #{}"
+msgstr "Reassign #{}"
+
+msgid "改派"
+msgstr "Reassign"
+
+msgid "不帶專案"
+msgstr "no project"
+
+msgid "現在就派出"
+msgstr "send it now"
+
+msgid "還沒登記專案。到「大家」點自己，再點［登記專案］"
+msgstr "No projects yet. Go to “People”, click yourself, then [Add project]"
+
+msgid "對方拿到的是一份副本，你的資料夾不會被動到"
+msgstr "They get a copy. Your folder is not touched"
+
+msgid "唯讀提問，不能改檔"
+msgstr "ask a question, no edits"
+
+msgid "改檔，結果放在新的 branch"
+msgstr "edit files, the result comes back as a new branch"
+
+msgid "指定的人要同意才能改檔；唯讀提問會直接執行"
+msgstr "A person has to agree before files are edited. Questions run right away"
+
+msgid "方式"
+msgstr "Type"
+
+msgid "唯讀提問的答案會貼回頻道"
+msgstr "The answer to a question goes into the channel"
+
+msgid "Enter 換行。第一行會成為看板上的標題"
+msgstr "Enter adds a line. The first line becomes the title on the board"
+
+msgid "附上 skill"
+msgstr "Add skills"
+
+msgid "我的 skill，會一起交給對方的 agent"
+msgstr "Your skills. Their agent gets them with the job"
+
+msgid "借用 skill"
+msgstr "Use theirs"
+
+msgid "對方公開的 skill，只能使用，不能看內容"
+msgstr "Skills they share. You can use them but not read them"
+
+msgid "時間"
+msgstr "When"
+
+msgid "選一件工作，就會等它完成後由你按下一步"
+msgstr "Choose a job to wait for. You send this one when it is done"
+
+msgid "派工"
+msgstr "Send a job"
+
+msgid "派出"
+msgstr "Send"
+
+msgid "請同事接手"
+msgstr "Hand over"
+
+msgid "不開，直接改這個資料夾"
+msgstr "no, edit this folder directly"
+
+msgid "開，做完再合併回來"
+msgstr "yes, and merge it back when done"
+
+msgid "不能開，這個資料夾不在 git repo 裡"
+msgstr "not possible, this folder is not in a git repo"
+
+msgid "現在派出"
+msgstr "Send now"
+
+msgid "取消"
+msgstr "Cancel"
+
+msgid "去核准"
+msgstr "Go to approval"
+
+msgid "看改動"
+msgstr "Changes"
+
+msgid "複製結果"
+msgstr "Copy result"
+
+msgid "還沒送出，要放棄寫好的內容嗎？"
+msgstr "This has not been sent. Discard what you wrote?"
+
+msgid "放棄"
+msgstr "Discard"
+
+msgid "繼續寫"
+msgstr "Keep writing"
+
+msgid "你好！我們一起工作吧"
+msgstr "Hi! Let's get to work"
+
+msgid "換好了"
+msgstr "All set"
+
+msgid "{} 會待在左下角，點一下可以摸摸牠"
+msgstr "{} lives in the bottom left corner. Click to pet it"
+
+msgid "已複製結果"
+msgstr "Result copied"
+
+msgid "要取消 #{}「{}」嗎？"
+msgstr "Cancel #{} “{}”?"
+
+msgid "取消工作"
+msgstr "Cancel the job"
+
+msgid "還沒寫工作內容"
+msgstr "Write what needs to be done"
+
+msgid "要改檔時，請選一個專案"
+msgstr "To edit files, choose a project"
+
+msgid "正在打包…"
+msgstr "Packing…"
+
+msgid "選一個 agent，或在「其他程式」填指令"
+msgstr "Choose an agent, or fill in “Other”"
+
+msgid "正在準備…"
+msgstr "Preparing…"
+
+msgid "還沒填名稱"
+msgstr "Fill in a name"
+
+msgid "現在不方便"
+msgstr "not a good time"
+
+msgid "已儲存"
+msgstr "Saved"
+
+msgid "已複製連結"
+msgstr "Link copied"
+
+
+#: src/tui/form.rs
+msgid "（沒有）"
+msgstr "(none)"
+
+msgid "（沒有可選的）"
+msgstr "(nothing to choose)"
+
+msgid "Ctrl+S 送出  Esc 取消"
+msgstr "Ctrl+S sends  Esc cancels"
+
+msgid " {} 還有 {} 項 "
+msgstr " {} more ({}) "
+
+
+#: src/tui/home.rs
+msgid "個等你回答"
+msgstr "waiting for you"
+
+msgid "個做完了"
+msgstr "finished"
+
+msgid "個在做"
+msgstr "working"
+
+msgid "個閒著"
+msgstr "idle"
+
+msgid "個已結束"
+msgstr "ended"
+
+msgid "額度用完"
+msgstr "Out of quota"
+
+msgid "這個 agent 已經結束了。"
+msgstr "This agent has ended."
+
+msgid "看改動 {}"
+msgstr "{} {0|change|changes}"
+
+msgid "接續上次"
+msgstr "Continue"
+
+msgid "重新開始"
+msgstr "Start over"
+
+msgid "示範：額度用完了。點下面的「請同事接手」，把做到一半的工作交出去"
+msgstr "Demo: out of quota. Click “Hand over” below"
+
+msgid "示範：黃色那格在等你回答，點它下面的「執行」就會繼續"
+msgstr "Demo: yellow waits for you. Click “Yes” to go on"
+
+msgid "示範：兩個模擬的 agent 正在做同一件事，停下來問你時會變成黃色"
+msgstr "Demo: wait until one turns yellow and asks you"
+
+msgid "示範：都做完了。點下面的「看改動」比較兩份，挑一份合併"
+msgstr "Demo: both are done. Click “changes” to compare"
+
+msgid "在 {} 開工"
+msgstr "Start in {}"
+
+msgid "正在找這台電腦上有哪些 agent…"
+msgstr "Looking for the agents on this computer…"
+
+msgid "這台電腦上還沒找到 agent（Claude Code、Codex、Cursor、Gemini…）。"
+msgstr "No agents found on this computer yet (Claude Code, Codex, Cursor, Gemini…)."
+
+msgid "裝好之後會自動出現在這裡。也可以先開一個終端機，或自己填指令。"
+msgstr "They show up here once installed. You can also open a terminal, or fill in a command."
+
+msgid "先寫下工作，或交給好幾個 agent"
+msgstr "Write a task first, or give it to several agents"
+
+msgid "現在是一個人用，功能都齊全。"
+msgstr "You are on your own here. Everything works."
+
+msgid "部門共用的電腦裝好 hub 之後，這裡會變成頻道、看板和核准，可以："
+msgstr "With a hub on the department computer, this page becomes chat, a board and approvals:"
+
+msgid "請同事的 agent 幫忙，用的是他的額度，專案和 skill 是你的"
+msgstr "ask coworkers' agents, on their quota, with your project and skills"
+
+msgid "把用不完的額度捐出來，大家不用等同意就能用"
+msgstr "donate spare quota that needs no approval"
+
+msgid "看到誰在忙、誰有空，直接在這裡聊"
+msgstr "see who is busy, and chat right here"
+
+msgid "由管理員在那台電腦執行一次 deploy/install.sh，之後會自動連上。"
+msgstr "An admin runs deploy/install.sh there once. colla then connects by itself."
+
+msgid "想先看看樣子，執行 colla demo。"
+msgstr "To see how it looks, run colla demo."
+
+msgid "這個 agent 不是在 git repo 裡工作，沒辦法交給同事"
+msgstr "This agent is not working in a git repo, so it cannot be handed over"
+
+msgid "先登記這個專案，同事才拿得到。登記之後再點一次「請同事接手」"
+msgstr "Add this project first so your coworker can get it. Then click “Hand over” again"
+
+msgid "{}\n\n我的 agent 做到一半，改好的部分都在這份專案裡。先看 git log 了解做到哪裡，再接著做完。"
+msgstr "{}\n\nMy agent did part of this. What it finished is in this project. Read git log to see how far it got, then finish the rest."
+
+msgid "這個資料夾已經有 agent 在用，所以開在獨立副本裡"
+msgstr "Another agent already works in this folder, so this one gets a separate copy"
+
+msgid "{} 剩餘量"
+msgstr "{} usage left"
+
+msgid "沒有找到說得出剩餘量的 agent"
+msgstr "None of the agents here can say how much usage is left"
+
+msgid "剩餘量"
+msgstr "usage left"
+
+msgid "還在找這台電腦上有哪些 agent，請稍等一下"
+msgstr "Still looking for the agents on this computer. One moment"
+
+
+#: src/tui/mod.rs
+msgid "總覽"
+msgstr "Home"
+
+msgid "團隊"
+msgstr "Team"
+
+msgid "頻道"
+msgstr "Chat"
+
+msgid "看板"
+msgstr "Board"
+
+msgid "核准"
+msgstr "Approve"
+
+msgid "大家"
+msgstr "People"
+
+msgid "連不上 node"
+msgstr "Cannot reach the node"
+
+msgid "node 沒有回應。請執行 colla stop 後再試一次"
+msgstr "The node does not answer. Run colla stop and try again"
+
+msgid "有 {} 件事等你同意"
+msgstr "{} {0|thing needs|things need} your approval"
+
+msgid "新增了五種配色和英文介面，按 Ctrl+{} 再按 t 換換看"
+msgstr "New: five themes and English. Press Ctrl+{} and then t to try them"
+
+msgid "node 已經停止。再執行一次 colla 就會重新啟動"
+msgstr "The node stopped. Run colla again to restart it"
+
+msgid "node 已經停止"
+msgstr "The node stopped"
+
+msgid "#{} 派出去了"
+msgstr "#{} is on its way"
+
+msgid "{} 摸摸我"
+msgstr "{} pets me"
+
+msgid "{} 給我點心"
+msgstr "{} gave me a snack"
+
+msgid "{} 在打招呼"
+msgstr "{} says hi"
+
+msgid "{} 在 #{} 叫你"
+msgstr "{} mentioned you in #{}"
+
+msgid "{} 想請你幫忙：{}"
+msgstr "{} asks for your help: {}"
+
+msgid "「{}」在等你回答"
+msgstr "“{}” is waiting for you"
+
+msgid "{} 份都做完了，點這裡比較"
+msgstr "All {} versions are finished. Click here to compare"
+
+msgid "「{}」做完了"
+msgstr "“{}” is finished"
+
+msgid "「{}」結束了"
+msgstr "“{}” has ended"
+
+msgid "，點這裡請同事接手"
+msgstr ". Click here to hand it over"
+
+msgid "「{}」的額度用完了{}"
+msgstr "“{}” is out of quota{}"
+
+msgid "沒有完成"
+msgstr "was not finished"
+
+msgid "有回答了"
+msgstr "has an answer"
+
+msgid "做好了"
+msgstr "is done"
+
+msgid "我們在幫 {} 跑 #{}"
+msgstr "We are running #{1} for {0}"
+
+msgid "和 hub 斷線了，正在重新連線"
+msgstr "Lost the hub, reconnecting"
+
+msgid "裡面的程式會一起結束。"
+msgstr "The program inside will end too."
+
+msgid "「{}」改了 {} 個檔案，還沒合併。{}"
+msgstr "“{}” changed {} {1|file|files} that are not merged yet. {}"
+
+msgid "收掉，改動留在 branch"
+msgstr "Close it, keep the changes on a branch"
+
+msgid "要收掉「{}」嗎？裡面的程式會一起結束。"
+msgstr "Close “{}”? The program inside will end too."
+
+msgid "收掉"
+msgstr "Close"
+
+msgid "連不上 hub，訊息沒有送出"
+msgstr "The hub cannot be reached, so the message was not sent"
+
+msgid "沒有 /{} 這個指令。可以用 /ask /do /new /web /help"
+msgstr "There is no command /{}. You can use /ask /do /new /web /help"
+
+msgid "同意 #{}，完成後會通知 {}"
+msgstr "Approved #{}. {} will know when it is done"
+
+
+#: src/tui/mouse.rs
+msgid "要離開嗎？你的 agent 會繼續工作，再執行一次 colla 就能回來。"
+msgstr "Leave colla? Your agents keep working. Run colla again to come back."
+
+msgid "離開"
+msgstr "Leave"
+
+msgid "還沒在 colla 裡複製過東西。要貼上別處複製的，按住 Shift 再按右鍵"
+msgstr "Nothing copied in colla yet. To paste from elsewhere, hold Shift and right-click"
+
+msgid "要貼上 {} 行嗎？裡面的程式會把每次換行都當成按下 Enter。"
+msgstr "Paste {} lines? The program inside takes every line break as Enter."
+
+msgid "貼上"
+msgstr "Paste"
+
+msgid "已複製 {} 個字"
+msgstr "Copied {} {0|character|characters}"
+
+msgid "。貼不出來的話，按住 Shift 再拖曳"
+msgstr ". If it does not paste, hold Shift and drag"
+
+
+#: src/tui/palette.rs
+msgid "開工：寫下工作，交給一個或好幾個 agent"
+msgstr "New agent: write a task and give it to one or more agents"
+
+msgid "派工：請同事的 agent 幫忙"
+msgstr "Send a job: ask a coworker's agent to help"
+
+msgid "看「{}」"
+msgstr "Show “{}”"
+
+msgid "{} 個檔案"
+msgstr "{} {0|file|files}"
+
+msgid "看改動：{}"
+msgstr "Changes in {}"
+
+msgid "開 {}"
+msgstr "Open {}"
+
+msgid "在 {}"
+msgstr "in {}"
+
+msgid "用自己的登入"
+msgstr "with your own login"
+
+msgid "看 {} 的剩餘量"
+msgstr "See the usage left in {}"
+
+msgid "到「{}」"
+msgstr "Go to “{}”"
+
+msgid "核准 #{} {}"
+msgstr "Approve #{} {}"
+
+msgid "來自 {}"
+msgstr "from {}"
+
+msgid "頻道 #{}"
+msgstr "Channel #{}"
+
+msgid "工作 #{} {}"
+msgstr "Job #{} {}"
+
+msgid "網頁登入連結"
+msgstr "Login link for the web page"
+
+msgid "登記專案，讓同事幫忙時可以帶上它"
+msgstr "Add a project, so coworkers can help with it"
+
+msgid "公開 skill 給同事使用"
+msgstr "Share skills with coworkers"
+
+msgid "換一隻動物"
+msgstr "Choose another animal"
+
+msgid "請同事接手「{}」"
+msgstr "Hand “{}” over to a coworker"
+
+msgid "額度不夠時"
+msgstr "when quota runs out"
+
+msgid "縮回 agent 畫面"
+msgstr "Shrink the agent view"
+
+msgid "放大 agent 畫面，收起左邊的清單"
+msgstr "Enlarge the agent view and hide the list on the left"
+
+msgid "幫目前的 agent 改名"
+msgstr "Rename this agent"
+
+msgid "收掉目前的 agent"
+msgstr "Close this agent"
+
+msgid "配色：{}"
+msgstr "Theme: {}"
+
+msgid "說明"
+msgstr "Help"
+
+msgid "離開，agent 繼續工作"
+msgstr "Leave, agents keep working"
+
+msgid "要做什麼？"
+msgstr "What do you want to do?"
+
+msgid "打幾個字來找，例如 開、diff、頻道"
+msgstr "Type a few letters, such as new, diff or channel"
+
+msgid "沒有符合的"
+msgstr "Nothing matches"
+
+
+#: src/tui/review.rs
+msgid "（檔尾沒有換行）"
+msgstr " (no line break at the end)"
+
+msgid "（不是文字檔，看不到內容）"
+msgstr " (not a text file, nothing to show)"
+
+msgid "（整個檔案刪掉了）"
+msgstr " (the whole file was deleted)"
+
+msgid "（新檔案）"
+msgstr " (new file)"
+
+msgid "：{}"
+msgstr ": {}"
+
+msgid "合併好了"
+msgstr "Merged"
+
+msgid "{}。另外 {} 份同樣的工作要收掉嗎？"
+msgstr "{}. Close the other {} {1|version|versions} of the same task too?"
+
+msgid "丟掉"
+msgstr "Discard"
+
+msgid "先留著"
+msgstr "Keep for now"
+
+msgid "它還在做事。現在合併，只會合併到目前為止的改動。"
+msgstr "It is still working. Merging now only includes the changes so far."
+
+msgid "照樣合併"
+msgstr "Merge anyway"
+
+msgid "再等等"
+msgstr "Wait"
+
+msgid "請把 {} 合併到目前的 branch（git merge {}），解決衝突後 commit。有衝突的檔案：{}"
+msgstr "Merge {} into the current branch (git merge {}), resolve the conflicts, then commit. Files in conflict: {}"
+
+msgid "把 colla/{} 合併到 {}，解決衝突後 commit。有衝突的檔案：{}"
+msgstr "Merge colla/{} into {}, resolve the conflicts, then commit. Files in conflict: {}"
+
+msgid "這個 agent 已經收掉了"
+msgstr "This agent is already closed"
+
+msgid "它正在等你回答問題，先回答完再跟它說"
+msgstr "It is waiting for your answer. Answer it first, then talk to it"
+
+msgid "它已經結束了，先接續或重新開始"
+msgstr "It has ended. Continue it or start it over first"
+
+msgid "已經告訴「{}」"
+msgstr "Told “{}”"
+
+msgid "之後只會列出新的改動"
+msgstr "From now on only new changes are listed"
+
+msgid "要丟掉「{}」的改動嗎？丟掉之後救不回來。"
+msgstr "Discard the changes in “{}”? They cannot be brought back."
+
+msgid "{}（刪掉的這一行）\n> {}"
+msgstr "{} (this line was deleted)\n> {}"
+
+msgid "已經收掉了"
+msgstr "It is already closed"
+
+msgid "看改動：{}　{} → {}"
+msgstr "Changes: {}  {} → {}"
+
+msgid "看改動：{}　→ {}"
+msgstr "Changes: {}  → {}"
+
+msgid "還在做"
+msgstr "still working"
+
+msgid "{} 檔"
+msgstr "{} {0|file|files}"
+
+msgid "讀取中…"
+msgstr "Loading…"
+
+msgid "目前沒有改動。"
+msgstr "No changes yet."
+
+msgid "（後面還有，太長了沒有顯示。可以在終端機用 git diff 看）"
+msgstr "(There is more, too long to show. Use git diff in a terminal)"
+
+msgid "合併中…"
+msgstr "Merging…"
+
+msgid "請 agent 解決"
+msgstr "Ask the agent to fix it"
+
+msgid "合併並收掉"
+msgstr "Merge, close"
+
+msgid "合併"
+msgstr "Merging"
+
+msgid "只合併"
+msgstr "Merge"
+
+msgid "看過了"
+msgstr "Seen"
+
+msgid "對它說"
+msgstr "Tell it"
+
+msgid "關閉"
+msgstr "Close"
+
+
+#: src/tui/theme.rs
+msgid "跟著終端機"
+msgstr "Terminal colors"
+
+msgid "黑底"
+msgstr "Black"
+
+msgid "白底"
+msgstr "White"
+
+msgid "深綠"
+msgstr "Dark green"
+
+msgid "深藍"
+msgstr "Dark blue"
+
+msgid "深灰"
+msgstr "Dark gray"
+
+
+#: src/tui/ui.rs
+msgid "{}–{} 點"
+msgstr "{}:00–{}:00"
+
+msgid "不在"
+msgstr "offline"
+
+msgid "暫離"
+msgstr "away"
+
+msgid "有空"
+msgstr "free"
+
+msgid "在忙"
+msgstr "busy"
+
+msgid "等他"
+msgstr "asked"
+
+msgid "{} 還有 {} 個"
+msgstr "{} more ({})"
+
+msgid "視窗太小了，至少要 50×16"
+msgstr "The window is too small. It needs at least 50×16"
+
+msgid "示範，同事都是虛構的  {}"
+msgstr "Demo, the coworkers are made up  {}"
+
+msgid "hub 斷線  {}"
+msgstr "hub lost  {}"
+
+msgid "我的 agent"
+msgstr "My agents"
+
+msgid "+ 開工"
+msgstr "+ New agent"
+
+msgid "幫同事跑"
+msgstr "For coworkers"
+
+msgid "剩 {} 件，{}"
+msgstr "{} left, {}"
+
+msgid "沒有開放"
+msgstr "off"
+
+msgid "我的動物"
+msgstr "My animal"
+
+msgid "換動物"
+msgstr "Animal"
+
+msgid "設定"
+msgstr "Settings"
+
+msgid "下面可以重新開始，或把它收掉。"
+msgstr "Below you can start it over or close it."
+
+msgid "下面可以接續上次的對話，或把它收掉。"
+msgstr "Below you can continue the last conversation or close it."
+
+msgid "往回看 {} 行，點這裡回到最下面"
+msgstr "{} lines up. Click here to go back down"
+
+msgid "等你回答"
+msgstr "Your answer"
+
+msgid "按鍵"
+msgstr "Keys"
+
+msgid "+ 新頻道"
+msgstr "+ New channel"
+
+msgid "對 #{} 說話"
+msgstr "Message #{}"
+
+msgid "{} 的 agent"
+msgstr "{}'s agent"
+
+msgid "下面還有 {} 行，點這裡看最新的"
+msgstr "{} more {0|line|lines} below. Click here for the latest"
+
+msgid "{} 還有 {} 件"
+msgstr "{} more ({})"
+
+msgid "看板是空的。"
+msgstr "The board is empty."
+
+msgid "派出第一件工作"
+msgstr "Send the first job"
+
+msgid "現在沒有等你同意的事。"
+msgstr "Nothing needs your approval right now."
+
+msgid "同事指定你改檔時，會先出現在這裡。"
+msgstr "When a coworker asks you to edit files, it shows up here first."
+
+msgid "唯讀提問，以及你捐出的用量，不需要逐件同意。"
+msgstr "Read-only questions and quota you donate need no approval."
+
+msgid "你還沒通過隔離測試，所以只會收到唯讀提問，而且要逐件同意。"
+msgstr "You have not passed the isolation test, so you only get read-only questions, and approve each one."
+
+msgid "在終端機執行 colla check 之後，才能接改檔的工作。"
+msgstr "To take jobs that edit files, run colla check in a terminal."
+
+msgid "你的沙箱還沒準備好，同事派來的工作會自動婉拒。"
+msgstr "Your sandbox is not ready, so jobs from coworkers are declined automatically."
+
+msgid "請在終端機執行 colla setup，再執行 colla check。"
+msgstr "Run colla setup in a terminal, then colla check."
+
+msgid "請你的 agent 改檔，並可以執行指令"
+msgstr "asks your agent to edit files. It may run commands"
+
+msgid "請你的 agent 回答問題，不會改檔"
+msgstr "asks your agent a question. It will not edit files"
+
+msgid "專案　　　{}"
+msgstr "Project   {}"
+
+msgid "他附上的　{}"
+msgstr "Added     {}"
+
+msgid "借用你的　{}"
+msgstr "Borrowed  {}"
+
+msgid "執行地點　沙箱。看不到你的家目錄，只連得到設定允許的主機"
+msgstr "Runs in   the sandbox. It cannot see your home folder and only reaches allowed hosts"
+
+msgid "還沒通過隔離測試。同意之前，請先執行 colla check"
+msgstr "Not through the isolation test yet. Run colla check before you agree"
+
+msgid "a 同意"
+msgstr "a Agree"
+
+msgid "r 婉拒"
+msgstr "r Decline"
+
+msgid "下面還有 {} 行"
+msgstr "More below ({} {0|line|lines})"
+
+msgid "狀態"
+msgstr "State"
+
+msgid "名字"
+msgstr "Name"
+
+msgid "正在做"
+msgstr "Doing"
+
+msgid "捐出的用量"
+msgstr "Donating"
+
+msgid "{} 用 {} 幫同事執行"
+msgstr "{} uses {} for coworkers' jobs"
+
+msgid "{} 公開的 skill：{}"
+msgstr "{} shares these skills: {}"
+
+msgid "／{}"
+msgstr " of {}"
+
+msgid "我的用量 {}{}"
+msgstr "My usage {}{}"
+
+msgid "全部門 {}"
+msgstr "Department {}"
+
+msgid "看剩餘量"
+msgstr "Usage left"
+
+msgid "摸摸"
+msgstr "Pet"
+
+msgid "點心"
+msgstr "Snack"
+
+msgid "招呼"
+msgstr "Wave"
+
+msgid "問他的 agent"
+msgstr "Ask their agent"
+
+msgid "派工給他"
+msgstr "Send a job"
+
+msgid "{}："
+msgstr "{}: "
+
+msgid "我"
+msgstr "Me"
+
+msgid "空白鍵 找指令  c 開工  v 看改動  n/p 換 agent  x 收掉  [ 往回看  1–6 換頁  t 配色  q 離開  ? 說明"
+msgstr "Space find  c new  v changes  n/p switch  x close  [ scroll up  1–6 pages  t theme  q leave  ? help"
+
+msgid "網頁"
+msgstr "Web"
+
+msgid "Enter 也可以開工。{} ? 看說明"
+msgstr "Enter also starts an agent. {} ? for help"
+
+msgid "點一格就會進去"
+msgstr "Click a tile to open it"
+
+msgid "方向鍵選一格  Enter 進去  y/n 回答  v 看改動  c 開工  ? 說明"
+msgstr "Arrows choose a tile  Enter opens  y/n answers  v changes  c new  ? help"
+
+msgid "打字會直接送給 agent，滾輪往回看。{} 是快捷鍵"
+msgstr "What you type goes to the agent, scroll to look back. {} for shortcuts"
+
+msgid "打字會直接送給 agent。{} [ 往回看，{} ? 看說明"
+msgstr "What you type goes to the agent. {} [ scrolls up, {} ? for help"
+
+msgid "Enter 送出  Tab 補完 @名字  點名字可以叫他"
+msgstr "Enter sends  Tab completes @names  click a name to mention"
+
+msgid "Enter 送出  Tab 補完 @名字、換頻道  {} ? 看說明"
+msgstr "Enter sends  Tab completes @names or switches channel  {} ? for help"
+
+msgid "點一件工作看內容"
+msgstr "Click a job to open it"
+
+msgid "方向鍵選工作  Enter 看內容  d 派工  ? 說明"
+msgstr "Arrows choose a job  Enter opens  d send a job  ? help"
+
+msgid "看完內容再決定"
+msgstr "Read it all before you decide"
+
+msgid "上下鍵選一件  PgDn 往下看  d 派工  ? 說明"
+msgstr "Up and Down choose  PgDn reads on  d send a job  ? help"
+
+msgid "點動物可以摸摸牠，點自己可以改設定"
+msgstr "Click an animal to pet it, click yourself for settings"
+
+msgid "上下鍵選人，選自己可以改設定  ? 說明"
+msgstr "Up and Down choose, choose yourself for settings  ? help"
+
+msgid "▼ 還有 {} 行"
+msgstr "▼ more ({} {0|line|lines})"
+
+msgid "五分鐘內有效，只能用一次，不要轉給別人。"
+msgstr "Valid for five minutes, works once. Do not share it."
+
+msgid "終端機支援的話，已經幫你複製好了。"
+msgstr "If your terminal allows it, the link is already copied."
+
+msgid "再複製一次"
+msgstr "Copy again"
+
+msgid "歡迎，先選你看得順眼的樣子"
+msgstr "Welcome! Choose the look you like"
+
+msgid "語言與配色"
+msgstr "Language and theme"
+
+msgid "語言"
+msgstr "Language"
+
+msgid "配色"
+msgstr "Theme"
+
+msgid "下一步"
+msgstr "Next"
+
+msgid "好了"
+msgstr "Done"
+
+msgid "之後按 ≡ 也能改"
+msgstr "You can change this later under ≡"
+
+msgid "選一隻動物陪你"
+msgstr "Choose an animal to keep you company"
+
+msgid "圍巾"
+msgstr "Scarf"
+
+msgid "可以不取"
+msgstr "optional"
+
+msgid "就是牠"
+msgstr "This one"
+
+msgid "點一隻動物，圍巾和名字也能換"
+msgstr "Click an animal. The scarf and name can change too"
+
+msgid "這件工作已經不在看板上了"
+msgstr "This job is no longer on the board"
+
+msgid "{}（捐贈池）"
+msgstr "{} (pool)"
+
+msgid "{} → {}　{}　{}"
+msgstr "{} → {}   {}   {}"
+
+msgid "專案 {}"
+msgstr "project {}"
+
+msgid "接在 #{} 後面"
+msgstr "after #{}"
+
+msgid "花了 {}"
+msgstr "took {}"
+
+msgid "已經合併到你的 repo 了。"
+msgstr "Already merged into your repo."
+
+msgid "過程"
+msgstr "Progress"
+
+msgid "[按鈕]、綠色的字"
+msgstr "Green [buttons]"
+
+msgid "點下去就會執行"
+msgstr "Click to run it"
+
+msgid "左上角的 ≡"
+msgstr "≡ at the top left"
+
+msgid "所有能做的事，打幾個字就找得到"
+msgstr "Everything you can do. Type a few letters to find it"
+
+msgid "上面的頁籤"
+msgstr "Tabs at the top"
+
+msgid "換頁。數字是等你處理的件數"
+msgstr "Switch pages. The number is how many things wait for you"
+
+msgid "總覽的每一格"
+msgstr "Tiles on Home"
+
+msgid "點進去看完整畫面；[y] [n] 直接回答"
+msgstr "Click for the full screen, or answer right there with its buttons"
+
+msgid "[看改動]"
+msgstr "[Changes]"
+
+msgid "看它改了什麼、合併。點其中一行可以對它留言"
+msgstr "See what changed and merge it. Click a line to comment on it"
+
+msgid "窗格下面的按鍵"
+msgstr "Keys below the agent"
+
+msgid "替你按 Enter、y、n 等，用來回答 agent"
+msgstr "Press Enter, y, n and others for you, to answer the agent"
+
+msgid "滾輪"
+msgstr "Wheel"
+
+msgid "往回看輸出和訊息，或捲動清單"
+msgstr "Look back at output and messages, or scroll a list"
+
+msgid "拖曳、連點兩下"
+msgstr "Drag, double-click"
+
+msgid "選字，放開就複製"
+msgstr "Select text. It is copied when you let go"
+
+msgid "右鍵或中鍵"
+msgstr "Right or middle click"
+
+msgid "貼上剛才在 colla 裡複製的文字"
+msgstr "Paste what you last copied in colla"
+
+msgid "Shift＋拖曳、右鍵"
+msgstr "Shift + drag or click"
+
+msgid "用終端機自己的選字和貼上（iTerm2 是 Option）"
+msgstr "Your terminal's own select and paste (Option in iTerm2)"
+
+msgid "#編號、通知、泡泡"
+msgstr "#numbers, notices"
+
+msgid "打開它說的那件事"
+msgstr "Open what they are about"
+
+msgid "小動物"
+msgstr "Animals"
+
+msgid "摸摸牠"
+msgstr "Pet them"
+
+msgid "空白鍵"
+msgstr "Space"
+
+msgid "找指令，不用記其他按鍵"
+msgstr "Find a command, no need to remember other keys"
+
+msgid "看改動、合併"
+msgstr "See changes and merge"
+
+msgid "下一個／上一個 agent"
+msgstr "Next / previous agent"
+
+msgid "收掉目前的 agent／改名"
+msgstr "Close / rename this agent"
+
+msgid "放大 agent 的畫面，再按一次縮回來"
+msgstr "Enlarge the agent view, press again to shrink it"
+
+msgid "往回看 agent 的輸出"
+msgstr "Look back at the agent's output"
+
+msgid "換頁，照上面頁籤的順序"
+msgstr "Switch pages, in the order of the tabs"
+
+msgid "換語言與配色"
+msgstr "Change language and theme"
+
+msgid "離開。你的 agent 會繼續工作"
+msgstr "Leave. Your agents keep working"
+
+msgid "輸入時換行"
+msgstr "Add a line while typing"
+
+msgid "派工／網頁登入連結"
+msgstr "Send a job / login link for the web page"
+
+msgid "@名字"
+msgstr "@name"
+
+msgid "提到某個人。只是提醒他，不會派工"
+msgstr "Mention someone. It only notifies them, it sends no job"
+
+msgid "/ask @名字 問題"
+msgstr "/ask @name question"
+
+msgid "問他的 agent，不會改檔，也不用等他同意"
+msgstr "Ask their agent. No edits, no approval needed"
+
+msgid "/do @名字 工作"
+msgstr "/do @name task"
+
+msgid "請他的 agent 改檔，他同意後才會開始"
+msgstr "Their agent edits files, once they agree"
+
+msgid "/new 名稱"
+msgstr "/new name"
+
+msgid "用鍵盤"
+msgstr "With the keyboard"
+
+msgid "用滑鼠"
+msgstr "With the mouse"
+
+msgid "在頻道裡打字"
+msgstr "In a channel"
+
+
+#: src/usage.rs
+msgid "Admin API 沒有回應，請確認金鑰與網路"
+msgstr "The Admin API did not answer. Check the key and the network"
+
+msgid "Admin API 的回應格式不同"
+msgstr "The Admin API answered in an unknown format"
+
+msgid "連不上 {}"
+msgstr "Cannot reach {}"
+
+msgid "hub 沒有接受。請用 --usage-user 指定這個帳號"
+msgstr "The hub did not accept it. Set this account with --usage-user"
+
+msgid "已更新 {} 位成員的用量"
+msgstr "Updated the usage of {} {0|member|members}"
+
+msgid "更新失敗：{}"
+msgstr "The update failed: {}"
+
+
+#: src/wire.rs
+msgid "訊息太長或中斷"
+msgstr "the message is too long or was cut off"
+
+
+#: assets/sprites.txt
+msgid "喵嗷。"
+msgstr "Mrrow."
+
+msgid "（磨爪子）"
+msgstr "(sharpens claws)"
+
+msgid "石虎"
+msgstr "Wildcat"
+
+msgid "有蜂蜜嗎？"
+msgstr "Any honey?"
+
+msgid "（抓抓背）"
+msgstr "(scratches back)"
+
+msgid "黑熊"
+msgstr "Black bear"
+
+msgid "嘎嘎！"
+msgstr "Kraak!"
+
+msgid "（叼走一支筆）"
+msgstr "(steals a pen)"
+
+msgid "藍鵲"
+msgstr "Magpie"
+
+msgid "（捲起來）"
+msgstr "(rolls up)"
+
+msgid "有螞蟻的味道。"
+msgstr "Smells like ants."
+
+msgid "穿山甲"
+msgstr "Pangolin"
+
+msgid "呦——"
+msgstr "Eeee…"
+
+msgid "（豎起耳朵）"
+msgstr "(pricks up ears)"
+
+msgid "梅花鹿"
+msgstr "Sika deer"
+
+msgid "（從螢幕上滑過去）"
+msgstr "(glides across the screen)"
+
+msgid "要關燈了嗎？"
+msgstr "Lights out?"
+
+msgid "飛鼠"
+msgstr "Squirrel"
+
+msgid "汪！"
+msgstr "Woof!"
+
+msgid "（搖尾巴）"
+msgstr "(wags tail)"
+
+msgid "台灣犬"
+msgstr "Taiwan dog"
+
+msgid "喵。"
+msgstr "Meow."
+
+msgid "（把杯子推下桌）"
+msgstr "(pushes your cup off the desk)"
+
+msgid "橘貓"
+msgstr "Orange cat"
+
+msgid "……"
+msgstr "…"
+
+msgid "（泡著）"
+msgstr "(soaks)"
+
+msgid "水豚"
+msgstr "Capybara"
+
+msgid "吱！"
+msgstr "Eek!"
+
+msgid "（翻你的抽屜）"
+msgstr "(goes through your drawers)"
+
+msgid "獼猴"
+msgstr "Macaque"
+
+msgid "哞——"
+msgstr "Moo…"
+
+msgid "慢慢來。"
+msgstr "No rush."
+
+msgid "水牛"
+msgstr "Buffalo"
+
+msgid "哼哼。"
+msgstr "Oink."
+
+msgid "（拱桌子）"
+msgstr "(nudges the desk)"
+
+msgid "山豬"
+msgstr "Wild boar"
+
+msgid "有水果嗎？"
+msgstr "Any fruit?"
+
+msgid "（聞聞）"
+msgstr "(sniffs)"
+
+msgid "白鼻心"
+msgstr "Civet"
+
+msgid "嘰！"
+msgstr "Squeak!"
+
+msgid "（玩石頭）"
+msgstr "(juggles a pebble)"
+
+msgid "水獺"
+msgstr "Otter"
+
+msgid "（抖鼻子）"
+msgstr "(twitches nose)"
+
+msgid "（跺腳）"
+msgstr "(thumps foot)"
+
+msgid "兔子"
+msgstr "Rabbit"
+
+msgid "（舉起雙手）"
+msgstr "(raises both paws)"
+
+msgid "有竹葉嗎？"
+msgstr "Any bamboo?"
+
+msgid "小貓熊"
+msgstr "Red panda"
+
+msgid "再五分鐘。"
+msgstr "Five more minutes."
+
+msgid "（抱住桌腳）"
+msgstr "(hugs the table leg)"
+
+msgid "無尾熊"
+msgstr "Koala"
+
+msgid "嗷嗚？"
+msgstr "Yip?"
+
+msgid "（繞圈圈）"
+msgstr "(runs in circles)"
+
+msgid "狐狸"
+msgstr "Fox"
+
+msgid "咕——"
+msgstr "Hoo…"
+
+msgid "（轉頭看後面）"
+msgstr "(turns head all the way)"
+
+msgid "貓頭鷹"
+msgstr "Owl"
+
+msgid "呱。"
+msgstr "Kwok."
+
+msgid "（一動也不動）"
+msgstr "(does not move at all)"
+
+msgid "夜鷺"
+msgstr "Heron"
+
+msgid "（左右掃一掃）"
+msgstr "(sweeps left and right)"
+
+msgid "（曬翅膀）"
+msgstr "(dries its wings)"
+
+msgid "黑面琵鷺"
+msgstr "Spoonbill"
+
+msgid "（踱步）"
+msgstr "(struts)"
+
+msgid "（理羽毛）"
+msgstr "(preens)"
+
+msgid "帝雉"
+msgstr "Pheasant"
+
+msgid "呱呱呱！"
+msgstr "Quack quack!"
+
+msgid "（跟在你後面）"
+msgstr "(follows you)"
+
+msgid "小鴨"
+msgstr "Duckling"
+
+msgid "嘓嘓。"
+msgstr "Ribbit."
+
+msgid "（黏在螢幕上）"
+msgstr "(sticks to the screen)"
+
+msgid "樹蛙"
+msgstr "Tree frog"
+
+msgid "不急。"
+msgstr "No hurry."
+
+msgid "（縮進殼裡）"
+msgstr "(hides in its shell)"
+
+msgid "烏龜"
+msgstr "Turtle"
+
+msgid "嗡——"
+msgstr "Bzzz…"
+
+msgid "（推開一顆果凍）"
+msgstr "(pushes a jelly cup away)"
+
+msgid "獨角仙"
+msgstr "Beetle"
+
+
+#: src/cli/mod.rs
+msgid "colla：一個畫面管所有 agent，也能和同事互相幫忙。"
+msgstr "colla: one screen for all your agents, and a way to share them with coworkers."
+
+msgid "  colla                              在目前的資料夾打開畫面"
+msgstr "  colla                              open the screen in this folder"
+
+msgid "  colla demo                         先玩玩看，不用任何帳號"
+msgstr "  colla demo                         try it out, no accounts needed"
+
+msgid "自己的 agent"
+msgstr "Your own agents"
+
+msgid "  colla start claude \"修 timeout\"     開工。寫 claude,codex 就各做一份"
+msgstr "  colla start claude \"fix timeout\"   start work. claude,codex makes one version each"
+
+msgid "  colla ls                           每個 agent 的狀態，--json 給程式用"
+msgstr "  colla ls                           the state of every agent, --json for programs"
+
+msgid "  colla peek 3                       看最後幾行"
+msgstr "  colla peek 3                       the last lines of its output"
+
+msgid "  colla tell 3 \"順便補測試\"           對它說話"
+msgstr "  colla tell 3 \"add tests too\"       say something to it"
+
+msgid "  colla answer 3 y                   回答它的問題"
+msgstr "  colla answer 3 y                   answer its question"
+
+msgid "  colla wait 3                       等它停下來"
+msgstr "  colla wait 3                       wait until it stops"
+
+msgid "  colla diff 3                       看改動，派工的結果用 '#18'"
+msgstr "  colla diff 3                       see its changes, '#18' for the result of a job"
+
+msgid "  colla merge 3                      合併回來，並收掉"
+msgstr "  colla merge 3                      merge the changes back and close it"
+
+msgid "  colla close 3                      收掉，改動留在 branch"
+msgstr "  colla close 3                      close it, the changes stay on a branch"
+
+msgid "和同事一起"
+msgstr "With coworkers"
+
+msgid "  colla ask @amy \"問題\" -p 專案       問他的 agent，不會改檔"
+msgstr "  colla ask @amy \"question\" -p PROJECT   ask their agent, no edits"
+
+msgid "  colla do @pool \"工作\" -p 專案       請人改檔，@pool 是捐贈池"
+msgstr "  colla do @pool \"task\" -p PROJECT       have files edited, @pool is donated quota"
+
+msgid "  colla jobs / show / next / give / cancel"
+msgstr "  colla jobs / show / next / give / cancel"
+
+msgid "  colla approve / decline            別人請你幫忙的事"
+msgstr "  colla approve / decline            when others ask for your help"
+
+msgid "  colla say 大廳 \"午安\""
+msgstr "  colla say lobby \"hello\""
+
+msgid "  colla donate 5 --from 19 --to 8    捐出用量"
+msgstr "  colla donate 5 --from 19 --to 8    donate quota"
+
+msgid "  colla share / unshare              可以帶出去的專案與 skill"
+msgstr "  colla share / unshare              projects and skills that may leave your computer"
+
+msgid "  colla web                          網頁登入連結"
+msgstr "  colla web                          login link for the web page"
+
+msgid "  colla doctor                       檢查環境，說明怎麼修"
+msgstr "  colla doctor                       check the setup and explain what to fix"
+
+msgid "  colla hooks                        讓 Claude Code 準確回報狀態"
+msgstr "  colla hooks                        let Claude Code report its state exactly"
+
+msgid "  colla skill --install              教你的 agent 使用 colla"
+msgstr "  colla skill --install              teach your agents to use colla"
+
+msgid "  colla completions bash             自動補完"
+msgstr "  colla completions bash             shell completion"
+
+msgid "  colla setup / check                準備替同事執行工作"
+msgstr "  colla setup / check                get ready to run jobs for coworkers"
+
+msgid "  colla status / stop"
+msgstr "  colla status / stop"
+
+msgid "  colla hub / admin / usage-sync     給管理員"
+msgstr "  colla hub / admin / usage-sync     for admins"
+
+msgid "語言與配色在畫面裡按 Ctrl+B 再按 t。指令也能用 COLLA_LANG=en 指定語言。"
+msgstr "For language and themes, press Ctrl+B and then t on the screen. COLLA_LANG=zh-TW sets the language of a command."
+
+msgid "每個指令加 --help 有詳細說明。"
+msgstr "Every command explains itself with --help."
+
+msgid "把工作交給自己電腦上的 agent"
+msgstr "Give a task to agents on your own computer"
+
+msgid "交給哪個 agent，例如 claude。用逗號分開就各做一份：claude,codex"
+msgstr "Which agent, for example claude. With commas, each makes its own version: claude,codex"
+
+msgid "要做什麼。填 - 就從標準輸入讀取；不填就只打開 agent"
+msgstr "What to do. Use - to read standard input, leave empty to just open the agent"
+
+msgid "在哪個資料夾，預設是現在的位置"
+msgstr "Which folder, the current one by default"
+
+msgid "在獨立的 git worktree 裡改。交給好幾個 agent 時預設就是這樣"
+msgstr "Work in a separate git worktree. This is the default for more than one agent"
+
+msgid "直接改這個資料夾"
+msgstr "Edit this folder directly"
+
+msgid "顯示的名稱"
+msgstr "The name to show"
+
+msgid "列出自己的 agent"
+msgstr "List your agents"
+
+msgid "給程式讀的格式"
+msgstr "A format for programs"
+
+msgid "看 agent 最後幾行輸出"
+msgstr "Show the last lines of an agent's output"
+
+msgid "agent 的編號，看 colla ls"
+msgstr "The agent's number, see colla ls"
+
+msgid "要看幾行，預設 40"
+msgstr "How many lines, 40 by default"
+
+msgid "對 agent 說話"
+msgstr "Say something to an agent"
+
+msgid "要說的話。填 - 就從標準輸入讀取"
+msgstr "What to say. Use - to read standard input"
+
+msgid "y、n、選項的編號，或 enter、up、down、esc"
+msgstr "y, n, the number of an option, or enter, up, down, esc"
+
+msgid "等 agent 停下來。在等人回答時代碼是 3，時間到是 124"
+msgstr "Wait until agents stop. Exits with 3 when one waits for an answer, 124 when time is up"
+
+msgid "agent 的編號，可以寫好幾個"
+msgstr "The agent's number, more than one is fine"
+
+msgid "最多等幾秒"
+msgstr "Wait at most this many seconds"
+
+msgid "看改了什麼"
+msgstr "Show what changed"
+
+msgid "colla ls 裡的編號，或派工的 '#編號'"
+msgstr "A number from colla ls, or '#NUMBER' for a job"
+
+msgid "只列出檔案"
+msgstr "Only list the files"
+
+msgid "把改動合併回來"
+msgstr "Merge changes back"
+
+msgid "合併之後不要收掉"
+msgstr "Do not close it after merging"
+
+msgid "收掉 agent。還沒合併的改動會留在 branch"
+msgstr "Close an agent. Changes that are not merged stay on a branch"
+
+msgid "連改動一起丟掉"
+msgstr "Discard its changes too"
+
+msgid "由 agent 的 hook 回報狀態"
+msgstr "Report a state from an agent's hook"
+
+msgid "working、waiting 或 done"
+msgstr "working, waiting or done"
+
+msgid "印出 Claude Code 的 hook 設定，讓狀態更準"
+msgstr "Print hook settings for Claude Code, for a more exact state"
+
+msgid "檢查環境，說明怎麼修"
+msgstr "Check the setup and explain what to fix"
+
+msgid "印出 shell 的自動補完"
+msgstr "Print shell completion"
+
+msgid "bash、zsh、fish、elvish 或 powershell"
+msgstr "bash, zsh, fish, elvish or powershell"
+
+msgid "請同事的 agent 回答問題，不會改檔"
+msgstr "Ask a coworker's agent a question, without edits"
+
+msgid "派給誰，例如 @amy；@pool 是捐贈池"
+msgstr "Who gets it, for example @amy. @pool is donated quota"
+
+msgid "要做什麼。填 - 就從標準輸入讀取"
+msgstr "What to do. Use - to read standard input"
+
+msgid "帶上哪個專案"
+msgstr "Which project to send along"
+
+msgid "附上自己的 skill，可以重複"
+msgstr "Add one of your skills, can be repeated"
+
+msgid "借用對方公開的 skill，可以重複"
+msgstr "Use a skill they share, can be repeated"
+
+msgid "貼在哪個頻道。不寫就是大廳"
+msgstr "The channel to post in. The lobby by default"
+
+msgid "等某件工作結束後，再由你決定派出"
+msgstr "Hold it until this job ends, then you decide to send it"
+
+msgid "等到完成，並印出結果"
+msgstr "Wait until it is done and print the result"
+
+msgid "請同事的 agent 改檔"
+msgstr "Have a coworker's agent edit files"
+
+msgid "在頻道說話"
+msgstr "Say something in a channel"
+
+msgid "哪個頻道，例如大廳"
+msgstr "Which channel, for example lobby"
+
+msgid "要說的話"
+msgstr "What to say"
+
+msgid "列出還沒完成與最近完成的工作"
+msgstr "List open jobs and recently finished ones"
+
+msgid "看一件工作的進度與結果"
+msgstr "Show the progress and result of a job"
+
+msgid "工作的編號，看 colla jobs"
+msgstr "The job's number, see colla jobs"
+
+msgid "核准別人派來的工作"
+msgstr "Approve a job from someone else"
+
+msgid "婉拒別人派來的工作"
+msgstr "Decline a job from someone else"
+
+msgid "對方會看到的原因"
+msgstr "The reason, they will see it"
+
+msgid "派出待命中的工作"
+msgstr "Send a job that is on hold"
+
+msgid "改派給別人（@pool 是捐贈池）"
+msgstr "Give a job to someone else (@pool is donated quota)"
+
+msgid "改派給誰，例如 @ben"
+msgstr "Who gets it now, for example @ben"
+
+msgid "捐出用量：每週幾件，或 off"
+msgstr "Donate quota: jobs per week, or off"
+
+msgid "每週幾件。不寫就顯示目前的設定"
+msgstr "Jobs a week. Leave it out to see the current setting"
+
+msgid "幾點開始（0–23），預設 19"
+msgstr "From which hour (0–23), 19 by default"
+
+msgid "幾點結束，預設 8。與開始相同代表全天"
+msgstr "Until which hour, 8 by default. The same as the start means all day"
+
+msgid "登記可以分享的專案或 skill"
+msgstr "Add a project or skill to share"
+
+msgid "登記專案，例如 colla share project uart-fw ~/uart-fw"
+msgstr "Add a project, for example colla share project uart-fw ~/uart-fw"
+
+msgid "專案的名稱，大家要用同一個"
+msgstr "Name of the project, everyone uses the same one"
+
+msgid "別人指定你執行這個專案時，提供給 agent 的筆記，可以重複"
+msgstr "Notes for the agent when others ask you to run this project, can be repeated"
+
+msgid "公開一個個人 skill，讓同事派工給你時可以指定"
+msgstr "Share one of your skills, so coworkers can use it in jobs for you"
+
+msgid "skill 的資料夾名稱"
+msgstr "Folder name of the skill"
+
+msgid "取消登記"
+msgstr "Stop sharing"
+
+msgid "移除登記的專案，資料夾不會被刪除"
+msgstr "Remove a project from the list, its folder stays"
+
+msgid "專案的名稱"
+msgstr "Name of the project"
+
+msgid "不再公開 skill"
+msgstr "Stop sharing a skill"
+
+msgid "取得登入網頁的一次性連結"
+msgstr "Get a login link for the web page that works once"
+
+msgid "建立沙箱映像"
+msgstr "Build the sandbox image"
+
+msgid "檢查環境，並測試憑證隔離。通過之後就用這個 CLI 幫同事執行"
+msgstr "Check the setup and test that logins are isolated. If it passes, this CLI runs jobs for coworkers"
+
+msgid "cursor-agent、grok 或 opencode。不寫就是目前用的那一個"
+msgstr "cursor-agent, grok or opencode. The current one by default"
+
+msgid "目前的連線與設定"
+msgstr "Show the connection and settings"
+
+msgid "停止自己的 node，並關閉所有 agent"
+msgstr "Stop your node and close all agents"
+
+msgid "用虛構的同事看看畫面，不需要安裝任何東西"
+msgstr "Look around with made-up coworkers, nothing to install"
+
+msgid "同時開啟網頁，例如 127.0.0.1:8787"
+msgstr "Also open the web page, for example 127.0.0.1:8787"
+
+msgid "印出說明，教你的 agent 使用 colla"
+msgstr "Print instructions that teach your agents to use colla"
+
+msgid "直接放進 agent 讀取 skill 的資料夾"
+msgstr "Put it in the folders where agents look for skills"
+
+msgid "執行 node。平常會自動啟動"
+msgstr "Run the node. It normally starts by itself"
+
+msgid "執行部門共用的 hub"
+msgstr "Run the hub the department shares"
+
+msgid "socket 的位置，預設 /run/colla/hub.sock"
+msgstr "Where the socket is, /run/colla/hub.sock by default"
+
+msgid "資料放在哪裡，預設 /var/lib/colla"
+msgstr "Where the data is kept, /var/lib/colla by default"
+
+msgid "部門名稱"
+msgstr "Name of the department"
+
+msgid "管理員帳號，用逗號分開"
+msgstr "Admin accounts, separated by commas"
+
+msgid "整台機器同時執行幾件，預設 4"
+msgstr "Jobs that may run at once on this computer, 4 by default"
+
+msgid "網頁的位址，例如 0.0.0.0:8443。不加就不開"
+msgstr "Address of the web page, for example 0.0.0.0:8443. Without it there is no web page"
+
+msgid "網頁對外的網址"
+msgstr "The URL others use to open the web page"
+
+msgid "網頁的憑證。不寫就自動產生自簽憑證"
+msgstr "Certificate for the web page. Without one, a self-signed certificate is made"
+
+msgid "憑證的私鑰"
+msgstr "Private key of the certificate"
+
+msgid "開放不用登入的辦公室螢幕頁 /wall"
+msgstr "Open /wall for an office screen, without login"
+
+msgid "可以寫入 Cursor 用量的帳號"
+msgstr "The account that may write Cursor usage"
+
+msgid "管理員設定"
+msgstr "Settings for admins"
+
+msgid "設定誰能使用某個 repo。不列成員就是移除"
+msgstr "Set who may use a repo. Without members it is removed"
+
+msgid "哪些人可以用，例如 amy ben"
+msgstr "Who may use it, for example amy ben"
+
+msgid "設定成員的 Cursor 帳號，用來對應用量"
+msgstr "Set a member's Cursor account, to match usage"
+
+msgid "成員的 Linux 帳號"
+msgstr "The member's Linux account"
+
+msgid "他在 Cursor 用的電子郵件"
+msgstr "The email they use at Cursor"
+
+msgid "移除已離開的成員"
+msgstr "Remove a member who has left"
+
+msgid "定時抓取 Cursor 用量交給 hub"
+msgstr "Fetch Cursor usage regularly and pass it to the hub"
+
+msgid "存放 Admin API 金鑰的檔案"
+msgstr "File with the Admin API key"
+
+msgid "API 的網址，預設 https://api.cursor.com"
+msgstr "Address of the API, https://api.cursor.com by default"
+
+msgid "只執行一次"
+msgstr "Run only once"
+
+
+#: web/index.html
+msgid "工作動態"
+msgstr "What's going on"
+
+msgid "點動物可以摸摸牠，也能抓起來。"
+msgstr "Click an animal to pet it, or pick it up."
+
+msgid "點綠色那包零食，請大家吃。"
+msgstr "Click the green bag of snacks to treat everyone."
+
+msgid "成員動態"
+msgstr "What people are doing"
+
+msgid "派工看板"
+msgstr "Board of jobs"
+
+msgid "Cursor 用量"
+msgstr "Cursor usage"
+
+msgid "這個頁面需要 JavaScript。"
+msgstr "This page needs JavaScript."
+
+
+#: web/login.html
+msgid "登入工作動態"
+msgstr "Log in to see what's going on"
+
+msgid "在部門電腦的終端機執行下面的指令，會得到一個登入連結。"
+msgstr "Run this command in a terminal on the department computer to get a login link."
+
+msgid "連結五分鐘內有效，只能用一次。登入後，這個瀏覽器可以直接打開這一頁。"
+msgstr "The link is valid for five minutes and works once. After that, this browser can open the page directly."
+
+
+#: web/app.js
+msgid "在座位"
+msgstr "Here"
+
+msgid "工作中"
+msgstr "Working"
+
+msgid "等他回"
+msgstr "Asked"
+
+msgid "姓名"
+msgstr "Name"
+
+msgid "，"
+msgstr ", "
+
+msgid "附上"
+msgstr "Added"
+
+msgid "接續"
+msgstr "After"
+
+msgid "花了"
+msgstr "Took"
+
+msgid "備註"
+msgstr "Note"
+
+msgid "沒有"
+msgstr "None"
+
+msgid "收起來"
+msgstr "Show less"
+
+msgid "這一頁只能看。要派工、核准或聊天，請在終端機執行 colla。"
+msgstr "This page is for viewing. To send jobs, approve or chat, run colla in a terminal."
+
+msgid "斷線了，正在重新連線"
+msgstr "Connection lost, reconnecting"
+
+msgid "登入過期了，請在終端機執行 colla web"
+msgstr "Your login has expired. Run colla web in a terminal"
+
+msgid "摸摸{}（被摸過 {} 次）"
+msgstr "Pet {} (petted {} {1|time|times})"
+
+msgid "摸摸{}"
+msgstr "Pet {}"
+
+msgid "可借用 {}"
+msgstr "Shares {}"
+
+msgid "剩 {} 件，"
+msgstr "{} left, "
+
+msgid "{}派給{}"
+msgstr "{}to{}"
+
+msgid "#{} 完成後"
+msgstr "#{} is done"
+
+msgid "還有 {} 件"
+msgstr "{} more"
+
+msgid "我還剩 {}"
+msgstr "{} left for me"
+
+msgid "我用了 {}"
+msgstr "I used {}"
+
+msgid "用了 {}，上限 {}"
+msgstr "{} used of {}"
+
+msgid "全部門用了 {}"
+msgstr "The department used {}"
+
+msgid "{} 更新。個人用量只有你看得到"
+msgstr "Updated {}. Only you can see your own usage"
+
+msgid "{} 更新"
+msgstr "Updated {}"
+
+msgid "部門電腦正在跑 {} 件，最多同時 {} 件"
+msgstr "The department computer is running {} {0|job|jobs}, {} at most."
+
+msgid "　CPU {}%　記憶體 {}／{} GB"
+msgstr " CPU {}%, memory {} of {} GB"
+
+msgid "{}工作動態"
+msgstr "What's going on in {}"
+
+msgid "{} 的 #{} 在等你同意，還有 {} 件"
+msgstr "#{1} from {0} is waiting for you, and {2} more"
+
+msgid "{} 的 #{} 在等你同意"
+msgstr "#{1} from {0} is waiting for you"
+
+msgid "有人能幫忙嗎？#{}"
+msgstr "Can anyone help? #{}"
+
+msgid "我來做 #{}"
+msgstr "I'll take #{}"
+
+msgid "#{} 沒有完成"
+msgstr "#{} was not finished"
+
+msgid "#{} 好了"
+msgstr "#{} is done"

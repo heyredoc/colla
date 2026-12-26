@@ -1,0 +1,56 @@
+# Settings for everyone on this computer. This file goes to /etc/colla/config.toml.
+# Each person can change some of them in ~/.config/colla/config.toml.
+# These are the defaults. Remove the leading # to change one.
+
+# hub = "/run/colla/hub.sock"
+# jobs = "/srv/jobs"            # where jobs are handed over
+# skills = "/srv/skills"        # skills for the whole department
+# tools = ["/srv/tools"]        # development tools, mounted read-only in the sandbox under the same path, such as a cross compiler
+
+# The sandbox image. If you use your own, base it on glibc (Debian, Ubuntu, RHEL...) and include git
+# image = "localhost/colla-box:1"
+# memory = "8g"
+# cpus = 4.0
+# minutes = 60                  # time limit for one job
+
+# Hosts the sandbox may reach. Everything else is blocked. "*." means all subdomains. Write out any port other than 443, for example "llm.example.com:8080".
+# This replaces the whole default list. The model service that OpenCode uses is read from each person's opencode.json, so it is not needed here
+# allow_hosts = ["*.cursor.sh", "cursor.com", "*.cursor.com", "*.cursorapi.com", "*.cursor-cdn.com", "cli-chat-proxy.grok.com", "auth.x.ai"]
+
+# Fill this in if the company reaches the internet through a proxy. Without it, the HTTPS_PROXY environment variable is used
+# upstream_proxy = "http://proxy.example.com:8080"
+
+# Repos larger than this (MB) are handed over without their history
+# history_mb = 100
+
+# Whether people who have not passed colla check may still approve jobs with edits, one by one
+# allow_unverified = false
+
+[ui]
+# lang = "en"                   # zh-TW or en. Without it, each person's system language is used, and everyone can change it
+# theme = "terminal"            # terminal, dark, light, green, blue or gray
+# prefix = "b"                  # Ctrl and this letter, then a key. "a" is handy inside tmux
+# mouse = true                  # false: leave the mouse to the terminal for selecting and pasting
+# notify = true                 # use the terminal's desktop notifications when you are not looking at colla
+# bell = false                  # true: ring the bell even while you are looking
+# quiet = false                 # true: the animals stay put and do not start conversations
+
+# Claude Code, Codex, Cursor, Grok Build, OpenCode, Gemini, Copilot, Amp and Aider show up under "New agent" once they are installed.
+# Add your company's own agent, or other options, here. More than one is fine:
+#
+# [[agents]]
+# id = "review"                 # used in commands and branch names, for example colla start review "..."
+# name = "Review"
+# command = "claude --model opus"
+# prompt = "arg"                # how it gets the task. arg: as an argument. type: typed in once it is ready. Or a flag, such as "-i"
+# usage = "/usage"              # the command inside it that shows how much usage is left, leave out if it has none
+
+# Which CLI runs jobs for coworkers. Each person picks one with colla check opencode (or grok, cursor-agent), so this is rarely needed.
+# The other fields follow from program. Change them only for a version your company has wrapped.
+#
+# [agent]
+# program = "opencode"
+# command = "opencode"          # command for a new pane
+# credential = "~/.local/share/opencode/auth.json"
+# ask_args = ["run", "--format", "json", "--auto", "--print-logs", "--log-level", "ERROR"]
+# edit_args = ["run", "--format", "json", "--auto", "--print-logs", "--log-level", "ERROR"]

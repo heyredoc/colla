@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "colla signal working" }] }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|elicitation_dialog",
+        "hooks": [{ "type": "command", "command": "colla signal waiting" }]
+      }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "colla signal done" }] }
+    ]
+  }
+}

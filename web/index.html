@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{lang}}" data-theme="{{theme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{工作動態}}</title>
+<link rel="icon" href="data:,">
+<script src="/look.js"></script>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body data-page="board">
+
+<header class="ledge" id="ledge">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="talk" aria-hidden="true"></div>
+  <p class="slip" id="slip">{{點動物可以摸摸牠，也能抓起來。}}<br>{{點綠色那包零食，請大家吃。}}</p>
+</header>
+
+<main class="board">
+  <div id="tags" aria-hidden="true"></div>
+  <div class="head">
+    <p id="mine" class="mine"></p>
+    <h1 id="title">{{工作動態}}</h1>
+    <p class="now"><span id="date"></span><span id="link" role="status"></span></p>
+  </div>
+
+  <section class="people" id="people" aria-label="{{成員動態}}"></section>
+
+  <section class="kanban" id="kanban" aria-label="{{派工看板}}"></section>
+
+  <section class="usage" id="usage" aria-label="{{Cursor 用量}}" hidden></section>
+</main>
+
+<div class="tray" aria-hidden="true">
+  <i class="pen k"></i><i class="pen b"></i><i class="pen r"></i><i class="pen g"></i><i class="wipe"></i>
+</div>
+
+<footer class="room">
+  <canvas id="rack" width="16" height="14" aria-hidden="true"></canvas>
+  <div class="talks">
+    <div class="facts" id="facts"></div>
+    <p class="pick" id="pick"></p>
+  </div>
+  <canvas id="plant" width="14" height="15" aria-hidden="true"></canvas>
+</footer>
+<div class="floor" id="floor" aria-hidden="true"></div>
+
+<noscript><p class="plain">{{這個頁面需要 JavaScript。}}</p></noscript>
+</body>
+</html>

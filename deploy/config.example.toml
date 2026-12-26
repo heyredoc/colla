@@ -1,0 +1,56 @@
+# 全機共用的設定，放在 /etc/colla/config.toml。
+# 每個人可以用 ~/.config/colla/config.toml 覆蓋其中幾項。
+# 下面都是預設值，拿掉行首的 # 再修改。
+
+# hub = "/run/colla/hub.sock"
+# jobs = "/srv/jobs"            # 派工交換區
+# skills = "/srv/skills"        # 部門共用的 skill
+# tools = ["/srv/tools"]        # 以唯讀掛進沙箱的開發工具，路徑不變。例如交叉編譯器
+
+# 沙箱映像。用部門自己的映像時，要以 glibc 為基礎（Debian、Ubuntu、RHEL…），並包含 git
+# image = "localhost/colla-box:1"
+# memory = "8g"
+# cpus = 4.0
+# minutes = 60                  # 每件工作最長幾分鐘
+
+# 沙箱能連的主機，其他一律擋下。"*." 開頭代表所有子網域，不是 443 的埠要寫出來，例如 "llm.example.com:8080"。
+# 寫了就會取代整份預設值。OpenCode 用的模型服務會從各人的 opencode.json 讀取，不用寫在這裡
+# allow_hosts = ["*.cursor.sh", "cursor.com", "*.cursor.com", "*.cursorapi.com", "*.cursor-cdn.com", "cli-chat-proxy.grok.com", "auth.x.ai"]
+
+# 公司對外要經過代理伺服器時填寫。沒寫就用環境變數 HTTPS_PROXY
+# upstream_proxy = "http://proxy.example.com:8080"
+
+# repo 超過這個大小（MB）時，只交付目前的檔案，不含歷史
+# history_mb = 100
+
+# 還沒通過 colla check 的人，能不能自己逐件核准改檔的工作
+# allow_unverified = false
+
+[ui]
+# lang = "zh-TW"                # zh-TW 或 en。沒寫就看每個人的系統語言，每個人都能自己改
+# theme = "terminal"            # terminal、dark（黑）、light（白）、green（深綠）、blue（深藍）、gray（深灰）
+# prefix = "b"                  # Ctrl 加這個字母，再按功能鍵。在 tmux 裡使用時可以改成 "a"
+# mouse = true                  # false：不接管滑鼠，直接用終端機自己的選字與貼上
+# notify = true                 # 沒在看 colla 的時候，有事就用終端機的桌面通知叫你
+# bell = false                  # true：正在看的時候也響鈴
+# quiet = false                 # true：小動物不走動，也不主動說話
+
+# 裝好的 Claude Code、Codex、Cursor、Grok Build、OpenCode、Gemini、Copilot、Amp、Aider 會自動出現在「開工」裡。
+# 公司自己的 agent，或想要不同的參數，就加在這裡，可以寫好幾個：
+#
+# [[agents]]
+# id = "review"                 # 用在指令和 branch 名稱，例如 colla start review "..."
+# name = "審查"
+# command = "claude --model opus"
+# prompt = "arg"                # 工作怎麼交給它。arg：當成參數；type：開好之後打進去；也可以寫旗標，例如 "-i"
+# usage = "/usage"              # 在它裡面看剩餘量的指令，沒有就不寫
+
+# 替同事執行時用哪一個 CLI。每個人執行 colla check opencode（或 grok、cursor-agent）就會選好，通常不用寫。
+# 參數照 program 選用預設值，只有公司自己包裝過的版本才需要改。
+#
+# [agent]
+# program = "opencode"
+# command = "opencode"          # 開新窗格時的指令
+# credential = "~/.local/share/opencode/auth.json"
+# ask_args = ["run", "--format", "json", "--auto", "--print-logs", "--log-level", "ERROR"]
+# edit_args = ["run", "--format", "json", "--auto", "--print-logs", "--log-level", "ERROR"]
