@@ -89,7 +89,11 @@ impl Store {
     }
 
     pub fn is_approved(&self, o: &Offer) -> bool {
-        self.data.approved.contains(&(o.job, digest(o)))
+        if self.data.approved.contains(&(o.job, digest(o))) {
+            return true;
+        }
+        // 同一件工作的後續步驟與退回，不必再核准
+        o.attempt > 1 && self.data.approved.iter().any(|(job, _)| *job == o.job)
     }
 
     /// 隔離測試通過，而且 CLI 沒有換過版本。
@@ -110,7 +114,8 @@ impl Store {
 
 /// 核准的內容。`attempt` 會因為重送而改變，不算在內。
 fn digest(o: &Offer) -> String {
-    let same = Offer { attempt: 0, ..o.clone() };
+    // 理解確認用唯讀、改檔用可寫，仍是同一件工作，核准一次即可
+    let same = Offer { attempt: 0, mode: crate::proto::Mode::Ask, ..o.clone() };
     sys::hex(&Sha256::digest(serde_json::to_vec(&same).expect("都能轉成 JSON")))
 }
 

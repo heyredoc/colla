@@ -171,6 +171,7 @@ impl Core {
                 }
                 Phase::Delivering if mine => self.ask_delivery(id),
                 Phase::Done if mine && !r.collected && r.outcome.is_some() => self.ask_collect(id),
+                Phase::Confirm if mine && r.outcome.is_some() => self.ask_collect_keep(id, true),
                 _ => {}
             }
         }
@@ -266,10 +267,23 @@ impl Core {
                         r.job.note.clear();
                     })?;
                     self.pump()?;
+                } else if self.owned(who, job) && self.jobs[&job].phase == Phase::Confirm {
+                    self.edit(job, |r| {
+                        r.readback = true;
+                        r.attempt += 1;
+                        r.phase = Phase::Ready;
+                        r.job.stage = Stage::Todo;
+                        r.job.label = Label::Queued;
+                        r.job.note.clear();
+                        r.collected = false;
+                        r.outcome = None;
+                    })?;
+                    self.pump()?;
                 }
             }
             ToHub::Reassign { job, to } => self.reassign(who, job, to)?,
             ToHub::Cancel { job } => self.cancel(who, job)?,
+            ToHub::Return { job, reason } => self.give_back(who, job, &reason)?,
             ToHub::Answer { job, attempt, answer } => self.answered(who, job, attempt, answer)?,
             ToHub::Delivered { job, attempt } => {
                 let ok = self
@@ -312,7 +326,7 @@ impl Core {
                 }
             }
             ToHub::Collected { job } => {
-                if self.owned(who, job) {
+                if self.owned(who, job) && self.jobs[&job].phase == Phase::Done {
                     self.edit(job, |r| {
                         r.collected = true;
                         r.outcome = None;
@@ -469,6 +483,10 @@ impl Core {
         if s.prompt.chars().count() > 20_000 {
             return Err(tl("內容太長，請把細節放在檔案或 skill 裡"));
         }
+        let skills = s.skills.len() + s.borrow.len();
+        if let Err(e) = crate::handoff::validate(&s.prompt, s.mode, skills) {
+            return Err(format!("{e:#}"));
+        }
         if !self.channels.contains(&s.channel) {
             return Err(tlf!("沒有「{}」這個頻道", s.channel));
         }
@@ -537,6 +555,8 @@ impl Core {
             borrow: s.borrow,
             outcome: None,
             collected: false,
+            readback: false,
+            returns: 0,
         };
         self.db.save_job(&rec, self.now)?;
         self.jobs.insert(id, rec);
@@ -558,7 +578,7 @@ impl Core {
             pool: r.job.to.is_none(),
             title: r.job.title.clone(),
             repo: r.job.repo.clone(),
-            mode: r.job.mode,
+            mode: if r.job.mode == Mode::Edit && !r.readback { Mode::Ask } else { r.job.mode },
             prompt: r.prompt.clone(),
             skills: r.skills.clone(),
             borrow: r.borrow.clone(),
@@ -573,6 +593,10 @@ impl Core {
     }
 
     fn ask_collect(&mut self, id: i64) {
+        self.ask_collect_keep(id, false);
+    }
+
+    fn ask_collect_keep(&mut self, id: i64, keep: bool) {
         let r = &self.jobs[&id];
         if let Some(outcome) = r.outcome.clone() {
             let msg = ToNode::Collect {
@@ -581,10 +605,43 @@ impl Core {
                 by: r.job.by.clone().unwrap_or_default(),
                 repo: r.job.repo.clone(),
                 outcome,
+                keep,
             };
             let from = r.job.from.clone();
             self.tell(&from, msg);
         }
+    }
+
+    fn give_back(&mut self, who: &str, id: i64, reason: &str) -> Result<()> {
+        if !self.owned(who, id) {
+            return Ok(());
+        }
+        let r = &self.jobs[&id];
+        if r.phase != Phase::Done || r.job.mode != Mode::Edit {
+            self.notice(who, tl("只有已交回的改檔工作可以退回"));
+            return Ok(());
+        }
+        if r.returns >= 2 {
+            self.notice(who, tl("退回最多兩輪"));
+            return Ok(());
+        }
+        let reason = if reason.trim().is_empty() { tl("沒有說明原因") } else { reason.trim().to_string() };
+        let by = r.job.by.clone();
+        self.edit(id, |r| {
+            r.returns += 1;
+            r.readback = true;
+            r.attempt += 1;
+            r.phase = Phase::Ready;
+            r.with = by.clone();
+            r.outcome = None;
+            r.collected = false;
+            r.prompt = format!("{}\n\n{}", r.prompt.trim(), tlf!("退回第 {} 輪：{}", r.returns, reason));
+            r.job.stage = Stage::Todo;
+            r.job.label = Label::Queued;
+            r.job.note = tlf!("退回：{}", reason);
+            r.job.ended = None;
+        })?;
+        self.pump()
     }
 
     fn answered(&mut self, who: &str, id: i64, attempt: u32, answer: Answer) -> Result<()> {
@@ -731,6 +788,36 @@ impl Core {
     }
 
     fn finish(&mut self, id: i64, outcome: Outcome) -> Result<()> {
+        let edit = self.jobs[&id].job.mode == Mode::Edit;
+        let readback = self.jobs[&id].readback;
+        if edit && !readback {
+            if let Outcome::Answered { text } = &outcome {
+                let wait = crate::handoff::readback_waiting(text, &self.jobs[&id].prompt);
+                let text = text.clone();
+                self.edit(id, |r| {
+                    r.outcome = Some(Outcome::Answered { text: text.clone() });
+                    r.collected = false;
+                    if wait {
+                        r.phase = Phase::Confirm;
+                        r.job.stage = Stage::Approval;
+                        r.job.label = Label::Waiting;
+                        r.job.note = tl("理解確認已交回，看過之後執行 colla next");
+                    } else {
+                        r.readback = true;
+                        r.attempt += 1;
+                        r.phase = Phase::Ready;
+                        r.job.stage = Stage::Todo;
+                        r.job.label = Label::Queued;
+                        r.job.note.clear();
+                    }
+                })?;
+                let job = self.jobs[&id].job.clone();
+                let by = job.by.clone().unwrap_or_else(|| job.from.clone());
+                self.say(&job.channel, &by, Said::Agent, &format!("#{id} {}\n{text}", job.title))?;
+                self.ask_collect_keep(id, true);
+                return self.pump();
+            }
+        }
         let now = self.now;
         let (label, note) = match &outcome {
             Outcome::Answered { .. } => (Label::Answered, String::new()),
@@ -969,7 +1056,11 @@ mod tests {
             to: to.map(Into::into),
             repo: Some("uart".into()),
             mode,
-            prompt: "重構 driver".into(),
+            prompt: if mode == Mode::Edit {
+                "refactor\n---\nkind: change\nproject: uart\nmay_change: [src]\nchecks:\n  - run: echo ok\n    expect: ok\n    proves: [R1]\n---\n## Goal\nrefactor\n## Requirement\n- R1 must finish\n".into()
+            } else {
+                "重構 driver".into()
+            },
             skills: vec![],
             borrow: vec![],
             after: None,

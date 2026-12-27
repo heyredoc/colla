@@ -73,6 +73,11 @@ pub fn run(paths: &Paths) -> Result<()> {
     } else {
         r.note(tr("這個資料夾不是 git repo，agent 只能直接在裡面改"));
     }
+    if let Some(why) = crate::handoff::agents_issue(&here) {
+        r.fix(&why, tr("把 CLAUDE.md 改成只留一行 @AGENTS.md"));
+    } else if here.join("AGENTS.md").is_file() {
+        r.ok(tr("AGENTS.md 和 CLAUDE.md 沒有衝突"));
+    }
 
     println!("\nagent");
     let found: Vec<_> = agents::find(&cfg.agents, &cfg.agent.command).into_iter().filter(|a| a.id != SHELL).collect();

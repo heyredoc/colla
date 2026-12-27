@@ -47,6 +47,7 @@ colla：一個畫面管所有 agent，也能和同事互相幫忙。
   colla ask @amy \"問題\" -p 專案       問他的 agent，不會改檔
   colla do @pool \"工作\" -p 專案       請人改檔，@pool 是捐贈池
   colla jobs / show / next / give / cancel
+  colla return 18 原因               退回已交回的改檔，同一件接著做
   colla approve / decline            別人請你幫忙的事
   colla say 大廳 \"午安\"
   colla donate 5 --from 19 --to 8    捐出用量
@@ -194,10 +195,17 @@ enum Cmd {
         /// 工作的編號，看 colla jobs
         job: i64,
     },
-    /// 派出待命中的工作
+    /// 派出待命中的工作，或確認理解確認後繼續改檔
     Next {
         /// 工作的編號，看 colla jobs
         job: i64,
+    },
+    /// 退回已交回的改檔工作，同一件接著做
+    Return {
+        /// 工作的編號
+        job: i64,
+        /// 看到什麼、應該是什麼
+        reason: Vec<String>,
     },
     /// 改派給別人（@pool 是捐贈池）
     Give {
@@ -560,6 +568,10 @@ pub fn run() -> Result<()> {
         }
         Some(Cmd::Ask(s)) => send(&paths, s, Mode::Ask),
         Some(Cmd::Do(s)) => send(&paths, s, Mode::Edit),
+        Some(Cmd::Return { job, reason }) => simple(
+            &paths,
+            Cmd::Return { job, reason },
+        ),
         Some(Cmd::Jobs) => jobs(&paths),
         Some(Cmd::Show { job }) => show(&paths, job),
         Some(Cmd::Status) => status(&paths),
@@ -710,14 +722,19 @@ fn wait_for(c: &mut Client, id: i64) -> Result<()> {
                 if j.stage == Stage::Todo && j.label == Label::Held {
                     bail!("#{id} {}", if j.note.is_empty() { tr("待命中") } else { &j.note });
                 }
-                asked |= j.stage == Stage::Done;
-                failed = j.label == Label::Failed;
+                if j.label == Label::Waiting || j.stage == Stage::Done {
+                    asked = true;
+                    failed = j.label == Label::Failed;
+                    c.send(&ToLocal::Result { job: id })?;
+                } else {
+                    failed = j.label == Label::Failed;
+                }
             }
             // 結果取回後 node 會送出通知
             ToUi::Notice { text } if asked && text.starts_with(&format!("#{id} ")) => {
                 c.send(&ToLocal::Result { job: id })?;
             }
-            ToUi::Result { job, text } if job == id => {
+            ToUi::Result { job, text } if job == id && asked && !text.trim().is_empty() => {
                 println!("{}", text.trim_end());
                 if failed {
                     std::process::exit(1);
@@ -824,6 +841,7 @@ fn simple(paths: &Paths, cmd: Cmd) -> Result<()> {
         Cmd::Decline { job, reason } => ToLocal::Decline { job, reason: reason.join(" ") },
         Cmd::Cancel { job } => ToLocal::Cancel { job },
         Cmd::Next { job } => ToLocal::Release { job },
+        Cmd::Return { job, reason } => ToLocal::Return { job, reason: reason.join(" ") },
         Cmd::Give { job, to } => ToLocal::Reassign { job, to: whom(&to) },
         Cmd::Donate { count, from, to } => match count.as_deref() {
             None => return status(paths),
@@ -862,6 +880,7 @@ fn simple(paths: &Paths, cmd: Cmd) -> Result<()> {
             | ToLocal::Approve { .. }
             | ToLocal::Decline { .. }
             | ToLocal::Release { .. }
+            | ToLocal::Return { .. }
             | ToLocal::SetDonate { .. }
     );
     c.send(&msg)?;

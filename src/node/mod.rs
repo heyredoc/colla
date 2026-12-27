@@ -18,6 +18,7 @@ pub mod store;
 pub mod trees;
 
 use std::collections::{BTreeMap, HashMap, VecDeque};
+use std::fs;
 use std::io::BufReader;
 use std::os::unix::net::UnixStream;
 use std::path::{Path, PathBuf};
@@ -908,12 +909,19 @@ impl Node {
         };
         self.next += 1;
         let ticket = self.next;
+        let skills = p.skills.len() + draft.borrow.len();
+        if let Err(e) = crate::handoff::validate(&p.prompt, draft.mode, skills) {
+            return fail(self, format!("{e:#}"));
+        }
+        if let Err(e) = job::precheck(&self.paths, &key, &p.prompt, draft.mode) {
+            return fail(self, format!("{e:#}"));
+        }
         let spec = JobSpec {
             channel: draft.channel.clone(),
             to: draft.to.clone(),
             repo: draft.project.clone(),
             mode: draft.mode,
-            prompt: draft.prompt.clone(),
+            prompt: p.prompt.clone(),
             skills: p.skills,
             borrow: draft.borrow.clone(),
             after: draft.after,
@@ -972,8 +980,15 @@ impl Node {
             }
             ToNode::Deliver { job, attempt, by } => {
                 let (cfg, paths, tx) = (self.cfg.clone(), self.paths.clone(), self.tx.clone());
+                let prompt = self.hub.jobs.iter().find(|j| j.id == job).map(|j| j.title.clone()).unwrap_or_default();
+                let stored = fs::read_to_string(self.paths.result(job).with_extension("prompt")).unwrap_or(prompt);
                 std::thread::spawn(move || {
-                    let result = job::handover(&cfg, &paths, job, attempt, &by).map_err(|e| format!("{e:#}"));
+                    let packed = if paths.state.join("outbox").join(job.to_string()).is_dir() {
+                        Ok(())
+                    } else {
+                        job::pack_return(&paths, job, &stored)
+                    };
+                    let result = packed.and_then(|()| job::handover(&cfg, &paths, job, attempt, &by)).map_err(|e| format!("{e:#}"));
                     let _ = tx.send(Ev::Handed { job, attempt, result });
                 });
             }
@@ -983,10 +998,10 @@ impl Node {
                     r.stop.store(true, Ordering::Relaxed);
                 }
             }
-            ToNode::Collect { job, attempt, outcome, .. } => {
+            ToNode::Collect { job, attempt, outcome, keep, .. } => {
                 let (cfg, paths, tx) = (self.cfg.clone(), self.paths.clone(), self.tx.clone());
                 std::thread::spawn(move || {
-                    let result = job::collect(&cfg, &paths, job, attempt, &outcome).map_err(|e| format!("{e:#}"));
+                    let result = job::collect(&cfg, &paths, job, attempt, &outcome, keep).map_err(|e| format!("{e:#}"));
                     let _ = tx.send(Ev::Fetched { job, result });
                 });
             }
@@ -1154,6 +1169,7 @@ impl Node {
             ToLocal::OpenChannel { channel } => ToHub::OpenChannel { channel },
             ToLocal::History { channel, before } => ToHub::History { channel, before },
             ToLocal::Release { job } => ToHub::Release { job },
+            ToLocal::Return { job, reason } => ToHub::Return { job, reason },
             ToLocal::Reassign { job, to } => ToHub::Reassign { job, to },
             ToLocal::Cancel { job } => ToHub::Cancel { job },
             ToLocal::Log { job } => ToHub::Log { job },

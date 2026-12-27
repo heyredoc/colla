@@ -37,7 +37,13 @@ pub fn decide(o: &Offer, f: &Facts) -> Verdict {
             Verdict::Go
         };
     }
-    match (f.verified, o.mode) {
+    // 改檔工作先用唯讀做理解確認，核准仍照改檔處理
+    let mode = if crate::handoff::parse(&o.prompt).ok().is_some_and(|b| b.kind == "change") {
+        Mode::Edit
+    } else {
+        o.mode
+    };
+    match (f.verified, mode) {
         (true, Mode::Ask) => Verdict::Go,
         (true, Mode::Edit) => Verdict::Ask,
         // 還不能確定憑證讀不到，所以唯讀提問也要本人看過
@@ -62,6 +68,12 @@ mod tests {
         let ask = Offer { mode: Mode::Ask, ..offer() };
         assert_eq!(decide(&ask, &facts()), Verdict::Go);
         assert_eq!(decide(&offer(), &facts()), Verdict::Ask);
+        let change = Offer {
+            mode: Mode::Ask,
+            prompt: "do it\n---\nkind: change\nproject: shelf\nmay_change: [src]\nchecks:\n  - run: echo ok\n    expect: ok\n    proves: [R1]\n---\n## Goal\nx\n## Requirement\n- R1 must x\n".into(),
+            ..offer()
+        };
+        assert_eq!(decide(&change, &facts()), Verdict::Ask, "改檔的理解確認仍要本人核准");
         let raw = Facts { verified: false, ..facts() };
         assert_eq!(decide(&ask, &raw), Verdict::Ask);
         assert!(matches!(decide(&offer(), &raw), Verdict::No(_)));

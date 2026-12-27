@@ -3,6 +3,7 @@
 mod boxinit;
 mod check;
 mod cli;
+mod handoff;
 mod demo;
 mod hub;
 mod lang;

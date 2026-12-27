@@ -27,6 +27,8 @@ pub enum Phase {
     /// 等派工者把內容放進交換區
     Delivering,
     Running,
+    /// 理解確認已交回，等派工者確認
+    Confirm,
     Done,
 }
 
@@ -43,6 +45,12 @@ pub struct Record {
     /// 派工者取回後就清空
     pub outcome: Option<Outcome>,
     pub collected: bool,
+    /// 改檔工作是否已做完理解確認
+    #[serde(default)]
+    pub readback: bool,
+    /// 已退回幾輪
+    #[serde(default)]
+    pub returns: u32,
 }
 
 #[derive(Clone, Debug)]

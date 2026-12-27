@@ -90,7 +90,13 @@ impl Ran {
         if self.timed_out {
             return tlf!("超過 {} 分鐘", minutes);
         }
-        let mut s = match self.error.lines().rev().find(|l| !l.trim().is_empty()) {
+        let mut s = match self
+            .error
+            .lines()
+            .rev()
+            .find(|l| l.contains("level=ERROR") || l.contains("level=error") || l.contains("Error:"))
+            .or_else(|| self.error.lines().rev().find(|l| !l.trim().is_empty()))
+        {
             Some(l) => clip(l.trim(), 200),
             None if !self.reply.is_empty() => clip(&self.reply, 200),
             None => tlf!("CLI 結束代碼 {}", self.code.unwrap_or(-1)),

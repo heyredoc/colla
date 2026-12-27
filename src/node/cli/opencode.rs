@@ -32,7 +32,8 @@ impl Cli for OpenCode {
 
     fn defaults(&self) -> AgentConfig {
         // 唯讀提問時，專案本來就是唯讀掛載，所以參數一樣
-        let run = "run --format json --auto --print-logs --log-level ERROR";
+        // OpenCode 2 的 --log-level 只接受小寫，例如 error
+        let run = "run --format json --auto --print-logs --log-level error";
         AgentConfig {
             command: "opencode".into(),
             program: "opencode".into(),
@@ -49,12 +50,19 @@ impl Cli for OpenCode {
     fn lend(&self, a: &Ask) -> Result<Loan> {
         let mine = Mine::read(a.home, &a.cfg.agent.credential)?;
         let (auth, config) = (mine.auth()?, mine.config());
-        // 設定檔裡也可能直接寫著金鑰，所以和登入檔一樣，讀進去之後就刪
-        let mut secret = vec![(HOME_CONFIG.into(), serde_json::to_vec(&config)?)];
+        let config_bytes = serde_json::to_vec(&config)?;
+        // 設定檔裡也可能直接寫著金鑰，所以有憑證時和登入檔一樣，讀進去之後就刪。
+        // 沒有憑證時設定只記模型名稱。OpenCode 2 啟動後還會再讀一次，刪掉就做不下去。
+        let mut secret = Vec::new();
+        let mut plain = Vec::new();
+        if holds_secret(&config) {
+            secret.push((HOME_CONFIG.into(), config_bytes));
+        } else {
+            plain.push((HOME_CONFIG.into(), config_bytes));
+        }
         if !auth.is_empty() {
             secret.push((AUTH.into(), serde_json::to_vec(&auth)?));
         }
-        let mut plain = Vec::new();
         // 關掉專案設定之後，專案的說明和 skill 也不會讀，所以另外放一份
         if let Some(text) = ["AGENTS.md", "CLAUDE.md"].iter().find_map(|f| small_file(&a.repo.join(f))) {
             plain.push((".config/opencode/AGENTS.md".into(), text));
@@ -132,12 +140,39 @@ impl Cli for OpenCode {
 
     /// 額度用完或連不上的時候，它會一直重試，不會自己結束。
     fn trouble(&self, line: &str) -> Option<(String, bool)> {
-        if !line.contains("message=\"stream error\"") || line.contains("small=true") {
+        if line.contains("small=true") {
             return None;
         }
-        let why = line.split_once("error.error=\"").map_or("", |(_, w)| w.trim_end_matches('"'));
-        let why = why.split_once("Error: ").map_or(why, |(_, w)| w);
-        Some((why.into(), screen::spent(&why.to_lowercase())))
+        if line.contains("message=\"stream error\"") {
+            let why = line.split_once("error.error=\"").map_or("", |(_, w)| w.trim_end_matches('"'));
+            let why = why.split_once("Error: ").map_or(why, |(_, w)| w);
+            return Some((why.into(), screen::spent(&why.to_lowercase())));
+        }
+        // OpenCode 2 把額度用完寫在 Failed to drain Session 這一行
+        if line.contains("Failed to drain Session") || line.contains("Free usage limit reached") {
+            let why = line
+                .split_once("cause=\"")
+                .map(|(_, w)| w.split_once('"').map(|(s, _)| s).unwrap_or(w))
+                .unwrap_or(line);
+            let why = why.split_once("AI.Error: ").map_or(why, |(_, w)| w);
+            return Some((why.into(), true));
+        }
+        None
+    }
+}
+
+/// 設定裡有沒有這一次要藏起來的金鑰。
+fn holds_secret(v: &Value) -> bool {
+    match v {
+        Value::Object(o) => o.iter().any(|(k, x)| {
+            let key = k.to_ascii_lowercase();
+            let named = ["apikey", "api_key", "token", "secret", "password", "authorization"]
+                .iter()
+                .any(|n| key == *n || key.ends_with(n));
+            (named && x.as_str().is_some_and(|s| !s.is_empty())) || holds_secret(x)
+        }),
+        Value::Array(a) => a.iter().any(holds_secret),
+        _ => false,
     }
 }
 
@@ -454,6 +489,14 @@ mod tests {
         assert_eq!(OpenCode.trouble(&line(false, "Bad gateway")), Some(("Bad gateway".into(), false)));
         assert!(OpenCode.trouble(&line(true, "usage limit reached")).is_none(), "取標題用的小模型不影響工作");
         assert!(OpenCode.trouble("level=ERROR message=other").is_none());
+        let v2 = r#"timestamp=2026-12-26T14:32:28.527Z level=ERROR run=ad9adba5 message="Failed to drain Session" cause="AI.Error: Free usage limit reached.""#;
+        assert_eq!(OpenCode.trouble(v2), Some(("Free usage limit reached.".into(), true)));
+    }
+
+    #[test]
+    fn config_without_keys_is_not_treated_as_a_login_file() {
+        assert!(!holds_secret(&json!({"model":"opencode/big-pickle","autoupdate":false})));
+        assert!(holds_secret(&json!({"provider":{"corp":{"options":{"apiKey":"secret-value"}}}})));
     }
 
     fn mine(config: Value, auth: Value) -> Mine {

@@ -127,6 +127,7 @@ pub fn copy(from: &Path, to: &Path) -> Result<String> {
     if !from.join("SKILL.md").is_file() {
         bail!(tlf!("{} 沒有 SKILL.md", from.display()));
     }
+    crate::handoff::skill_lines_ok(&from.join("SKILL.md"))?;
     for f in files(from)? {
         let (src, dst) = (from.join(&f), to.join(&f));
         fs::create_dir_all(dst.parent().expect("檔案一定在資料夾裡"))?;
