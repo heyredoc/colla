@@ -293,8 +293,12 @@ impl App {
             return self.toast(tr("先登記這個專案，同事才拿得到。登記之後再點一次「請同事接手」"));
         };
         let task = if t.task.is_empty() { t.name.clone() } else { t.task.clone() };
-        let text =
-            trf!("{}\n\n我的 agent 做到一半，改好的部分都在這份專案裡。先看 git log 了解做到哪裡，再接著做完。", task);
+        let text = trf!(
+            "{}\n\n我的 agent 做到一半，改好的部分都在這份專案裡。先看 git log 了解做到哪裡，再接著做完。\n最後輸出：可用 colla peek {} 查看。\n進度：{}\n驗收：請重跑交接單裡的 run，核對 expect。",
+            task,
+            id,
+            t.task
+        );
         let channel = if self.chan.is_empty() { LOBBY.into() } else { self.chan.clone() };
         self.show(Popup::dispatch(&self.s, channel, None, Mode::Edit, &text).taking_over(id, &name));
     }
@@ -313,7 +317,7 @@ impl App {
     pub(super) fn crowded(&self, dir: &str) -> bool {
         let at = sys::expand(dir, &self.home);
         let used = |t: &Session| t.tree.is_none() && t.pane != Pane::Exited && t.agent.id != SHELL && !t.only_usage();
-        self.s.sessions.iter().any(|t| used(t) && at == *t.dir)
+        self.s.sessions.iter().any(|t| used(t) && at == std::path::Path::new(&t.dir))
     }
 
     /// 點一下就在目前的資料夾開始。

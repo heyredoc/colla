@@ -232,6 +232,11 @@ fn isolation(
         if r.ok() && !found.is_empty() {
             break;
         }
+        // 額度用完或連不上模型時，換登入檔的方式也一樣
+        if r.stuck {
+            line(false, &trf!("執行指令：{}", r.why(3)));
+            bail!(tr("測試沒有跑完，還不能判斷。請再執行一次 colla check"));
+        }
         if login == Login::Vanish {
             // 可能是 CLI 需要重讀登入檔，改用另一種方式再試一次
             println!("{}", trf!("    登入檔移除後 CLI 無法繼續（{}），改用另一種方式", show(&r.why(3))));

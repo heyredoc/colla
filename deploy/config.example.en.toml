@@ -52,5 +52,5 @@
 # program = "opencode"
 # command = "opencode"          # command for a new pane
 # credential = "~/.local/share/opencode/auth.json"
-# ask_args = ["run", "--format", "json", "--auto", "--print-logs", "--log-level", "ERROR"]
-# edit_args = ["run", "--format", "json", "--auto", "--print-logs", "--log-level", "ERROR"]
+# ask_args = ["run", "--format", "json", "--auto", "--print-logs", "--log-level", "error"]
+# edit_args = ["run", "--format", "json", "--auto", "--print-logs", "--log-level", "error"]

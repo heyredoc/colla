@@ -49,6 +49,9 @@ struct Note {
     base: Option<String>,
     /// 只交付檔案、不含歷史時，原本的 commit
     parent: Option<String>,
+    /// 填好 handoff、rev、base 之後的工作內容
+    #[serde(default)]
+    prompt: Option<String>,
 }
 
 fn git(dir: &Path) -> Command {
@@ -82,12 +85,24 @@ fn keep_ref(key: &str) -> String {
     format!("refs/colla/{key}")
 }
 
+/// 結果 branch 的完整名稱。短名 `colla/N` 會和保留用的 `refs/colla/N` 撞名。
+fn heads_ref(branch: &str) -> String {
+    let b = branch.trim();
+    if b.starts_with("refs/heads/") {
+        b.to_string()
+    } else {
+        format!("refs/heads/{b}")
+    }
+}
+
 // ------------------------------------------------------------------ 派工者：打包
 
 pub struct Packed {
     pub skills: Vec<SkillRef>,
     /// 沒有帶出去的未追蹤檔案
     pub left_out: Vec<String>,
+    /// 填好欄位後的工作內容
+    pub prompt: String,
 }
 
 /// 派工當下就把程式碼與 skill 固定下來，之後再改也不影響這件工作。
@@ -115,15 +130,20 @@ pub fn pack(
         let hash = skills::copy(&src, &dir.join("skills").join(name))?;
         refs.push(SkillRef { name: name.clone(), hash });
     }
-    let mut note = Note { project: None, base: None, parent: None };
+    let mut note = Note { project: None, base: None, parent: None, prompt: None };
     let mut left_out = Vec::new();
     if let Some(p) = project {
         let (base, parent, rest) = snapshot(cfg, copy.unwrap_or(Path::new(&p.path)), &dir, key)?;
-        note = Note { project: Some(p.path.clone()), base: Some(base), parent };
+        note = Note { project: Some(p.path.clone()), base: Some(base), parent, prompt: None };
         left_out = rest;
     }
+    let mut prompt = d.prompt.clone();
+    if crate::handoff::looks_like(&prompt) {
+        prompt = crate::handoff::fill(&prompt, note.base.as_deref().unwrap_or(""));
+    }
+    note.prompt = Some(prompt.clone());
     fs::write(dir.join("note.json"), serde_json::to_vec(&note)?)?;
-    Ok(Packed { skills: refs, left_out })
+    Ok(Packed { skills: refs, left_out, prompt })
 }
 
 /// 把目前的檔案（含尚未提交的修改）存成一個 commit，再打包成 bundle。
@@ -440,16 +460,31 @@ fn brief(o: &Offer, notes: bool) -> String {
     let mut s = o.prompt.trim().to_string();
     s += "\n\n---\n";
     s += &speak(l, later!("這是同事 {} 派來的工作，在一份獨立的副本裡進行。"), &[&o.from]);
-    let lines = match o.mode {
-        Mode::Ask => &[later!("只需要回答問題，不要修改任何檔案。")][..],
-        Mode::Edit => &[
+    let parsed = crate::handoff::parse(&o.prompt).ok();
+    let change = parsed.as_ref().is_some_and(|b| b.kind == "change");
+    let rev = parsed.as_ref().map(|b| b.rev.as_str()).filter(|r| !r.is_empty()).unwrap_or("1");
+    let tag = format!("{}.{}", o.job, rev);
+    let lines = match (o.mode, change) {
+        (Mode::Ask, true) => &[
+            later!("只需要回答問題，不要修改任何檔案。"),
+            later!("這是改檔前的理解確認。用下面格式回答："),
+            later!("---\nhandoff: 1\nbrief: 編號.rev\nstate: waiting 或 ready\n---\n## 我的理解\n## 做法\n## 假設\n## 問題"),
+        ][..],
+        (Mode::Ask, false) => &[later!("只需要回答問題，不要修改任何檔案。")][..],
+        (Mode::Edit, _) => &[
             later!("直接修改檔案就好，不必 commit，也不能 push。"),
-            later!("完成後用幾句話說明改了什麼、怎麼驗證，以及還有什麼沒做完。"),
+            later!("只改交接單 may_change 裡的路徑。"),
+            later!("完成後用成果報告格式回答："),
+            later!("---\nhandoff: 1\nbrief: 編號.rev\nresult: done 或 partial 或 blocked\nrequirements: R1=met\n---\n## 改了什麼\n## 證據\n## 自己決定的事\n## 和交接單不同的地方\n## 還沒做\n## 人工驗收"),
         ],
     };
     for line in lines {
         s += "\n";
         s += &speak(l, line, &[]);
+    }
+    if change {
+        s += "\n";
+        s += &speak(l, later!("brief 寫 {}"), &[&tag]);
     }
     let names: Vec<&str> =
         o.skills.iter().map(|s| s.name.as_str()).chain(o.borrow.iter().map(String::as_str)).collect();
@@ -503,7 +538,7 @@ fn hand_back(to: &Path, from: &mut impl Read) -> Result<()> {
 // ------------------------------------------------------------------ 派工者：取回
 
 /// 取回結果，回傳給派工者看的一句話。
-pub fn collect(cfg: &Config, paths: &Paths, job: i64, attempt: u32, outcome: &Outcome) -> Result<String> {
+pub fn collect(cfg: &Config, paths: &Paths, job: i64, attempt: u32, outcome: &Outcome, keep: bool) -> Result<String> {
     let key = job.to_string();
     let from = exchange(cfg, job, attempt).join("out");
     let results = paths.state.join("results");
@@ -523,13 +558,103 @@ pub fn collect(cfg: &Config, paths: &Paths, job: i64, attempt: u32, outcome: &Ou
             let project = note.project.clone().context(tl("派工時沒有專案"))?;
             let branch = fetch(paths, &from.join("result.bundle"), &note, job)?;
             fs::write(paths.result(job).with_extension("branch"), &branch)?;
+            fs::write(paths.result(job).with_extension("project"), &project)?;
+            if let Some(p) = &note.prompt {
+                fs::write(paths.result(job).with_extension("prompt"), p)?;
+            }
             tlf!("#{} 改了 {} 個檔案，放在 {} 的 branch {}", job, files, project, branch)
         }
     };
+    let mut body = format!("{}\n\n{reply}\n", show(&said));
+    if matches!(outcome, Outcome::Changed { .. } | Outcome::NoChange { .. }) {
+        if let Ok(note) = read_note(paths, &key) {
+            if let (Some(project), Some(base), Some(prompt)) = (&note.project, &note.base, &note.prompt) {
+                if let Ok(brief) = crate::handoff::parse(prompt) {
+                    if brief.kind == "change" {
+                        let checks = rerun(paths, project, base, job, &brief, &reply)?;
+                        body.push('\n');
+                        body.push_str(&checks);
+                        body.push('\n');
+                    }
+                }
+            }
+        }
+    }
     // 這個檔案會直接打開來看，所以先換好語言
-    fs::write(paths.result(job), format!("{}\n\n{reply}\n", show(&said)))?;
-    tidy(cfg, paths, &key);
+    fs::write(paths.result(job), show(&body))?;
+    if !keep {
+        tidy(cfg, paths, &key);
+    }
     Ok(said)
+}
+
+fn rerun(paths: &Paths, project: &str, base: &str, job: i64, brief: &crate::handoff::Brief, report: &str) -> Result<String> {
+    let repo = Path::new(project);
+    let root = std::env::temp_dir().join(format!("colla-recheck-{job}"));
+    let _ = fs::remove_dir_all(&root);
+    let before = root.join("base");
+    let after = root.join("result");
+    export(repo, base, &before)?;
+    let branch = fs::read_to_string(paths.result(job).with_extension("branch")).unwrap_or_else(|_| format!("colla/{job}"));
+    let branch = branch.trim();
+    let full = heads_ref(branch);
+    ensure!(
+        git(repo).args(["show-ref", "-q", "--verify", &full]).status().is_ok_and(|s| s.success()),
+        tl("找不到結果 branch")
+    );
+    export(repo, &full, &after)?;
+    let text = crate::handoff::recheck(&before, &after, brief, report);
+    let _ = fs::remove_dir_all(&root);
+    Ok(text)
+}
+
+fn export(repo: &Path, rev: &str, dest: &Path) -> Result<()> {
+    fs::create_dir_all(dest)?;
+    let mut archive = git(repo);
+    archive.args(["archive", rev]);
+    let out = archive.output().with_context(|| tlf!("無法執行 {}", "git archive"))?;
+    ensure!(out.status.success(), tl("無法取出檢查用的副本"));
+    let mut tar = Command::new("tar");
+    tar.args(["-x", "-C"]).arg(dest);
+    let mut child = tar.stdin(std::process::Stdio::piped()).spawn()?;
+    std::io::Write::write_all(child.stdin.as_mut().unwrap(), &out.stdout)?;
+    ensure!(child.wait()?.success(), tl("無法取出檢查用的副本"));
+    Ok(())
+}
+
+/// 退回後，從結果 branch 重新打包，沿用同一個編號。
+pub fn pack_return(paths: &Paths, job: i64, prompt: &str) -> Result<()> {
+    let key = job.to_string();
+    let project = fs::read_to_string(paths.result(job).with_extension("project")).context(tl("找不到結果 branch"))?;
+    let branch = fs::read_to_string(paths.result(job).with_extension("branch")).unwrap_or_else(|_| format!("colla/{job}"));
+    let repo = Path::new(project.trim());
+    let base = run(git(repo).args(["rev-parse", &heads_ref(branch.trim())]))?;
+    let dir = outbox(paths, &key);
+    let _ = fs::remove_dir_all(&dir);
+    sys::private_dir(&dir)?;
+    let name = keep_ref(&key);
+    run(git(repo).args(["update-ref", &name, &base]))?;
+    run(git(repo).args(["bundle", "create", "-q"]).arg(dir.join("base.bundle")).arg(&name))?;
+    let filled = if crate::handoff::looks_like(prompt) { crate::handoff::fill(prompt, &base) } else { prompt.to_string() };
+    let note = Note { project: Some(project.trim().into()), base: Some(base), parent: None, prompt: Some(filled) };
+    fs::write(dir.join("note.json"), serde_json::to_vec(&note)?)?;
+    Ok(())
+}
+
+/// 派出前在起點跑交接單裡的 run。
+pub fn precheck(paths: &Paths, key: &str, prompt: &str, mode: Mode) -> Result<()> {
+    let skills = 0;
+    let brief = crate::handoff::validate(prompt, mode, skills)?;
+    if brief.kind != "change" {
+        return Ok(());
+    }
+    let note = read_note(paths, key)?;
+    let (Some(project), Some(base)) = (note.project, note.base) else { return Ok(()) };
+    let dir = std::env::temp_dir().join(format!("colla-precheck-{key}"));
+    export(Path::new(&project), &base, &dir)?;
+    let done = crate::handoff::precheck(&dir, &brief);
+    let _ = fs::remove_dir_all(&dir);
+    done.map(|_| ())
 }
 
 fn fetch(paths: &Paths, bundle: &Path, note: &Note, job: i64) -> Result<String> {
@@ -541,8 +666,9 @@ fn fetch(paths: &Paths, bundle: &Path, note: &Note, job: i64) -> Result<String> 
         git(&repo).args(["show-ref", "-q", "--verify", &format!("refs/heads/{b}")]).status().is_ok_and(|s| s.success())
     };
     let mut branch = format!("colla/{job}");
+    let reuse = exists(&branch);
     for n in 2.. {
-        if !exists(&branch) {
+        if reuse || !exists(&branch) {
             break;
         }
         branch = format!("colla/{job}-{n}");
@@ -578,7 +704,12 @@ fn fetch(paths: &Paths, bundle: &Path, note: &Note, job: i64) -> Result<String> 
                 ]))?
             }
         };
-        run(git(&repo).args(["update-ref", &format!("refs/heads/{branch}"), &tip, ""]))
+        let dest = heads_ref(&branch);
+        if reuse {
+            run(git(&repo).args(["update-ref", &dest, &tip]))
+        } else {
+            run(git(&repo).args(["update-ref", &dest, &tip, ""]))
+        }
     })();
     let _ = git(&repo).args(["update-ref", "-d", &temp]).output();
     made?;
@@ -668,7 +799,7 @@ mod tests {
         let given = exchange(&l.cfg, 7, 1).join("in/skills/fast");
         assert_eq!(skills::hash(&given).unwrap(), p.skills[0].hash);
         work(&l, &l.root.join("ben"));
-        let said = collect(&l.cfg, &l.paths, 7, 1, &Outcome::Changed { files: 1, text: String::new() }).unwrap();
+        let said = collect(&l.cfg, &l.paths, 7, 1, &Outcome::Changed { files: 1, text: String::new() }, false).unwrap();
         assert!(said.contains("colla/7"), "{said}");
         assert_eq!(fs::read_to_string(l.paths.result(7).with_extension("branch")).unwrap(), "colla/7");
         let repo = Path::new(&l.project.path);
@@ -705,7 +836,7 @@ mod tests {
             "2",
             "執行者看不到歷史"
         );
-        collect(&l.cfg, &l.paths, 7, 1, &Outcome::Changed { files: 1, text: String::new() }).unwrap();
+        collect(&l.cfg, &l.paths, 7, 1, &Outcome::Changed { files: 1, text: String::new() }, false).unwrap();
         let log = run(git(repo).args(["log", "--format=%s", "colla/7"])).unwrap();
         assert_eq!(log, "做完\ncolla：派工當下的內容\nbig\nfirst");
     }
@@ -727,9 +858,27 @@ mod tests {
         assert_eq!(fs::read_to_string(ben.join("repo/new.c")).unwrap(), "做到一半\n");
         // 原本的副本收掉之後，結果還是拿得回來
         super::super::trees::put_away(&tree, "").unwrap();
-        collect(&l.cfg, &l.paths, 7, 1, &Outcome::Changed { files: 1, text: String::new() }).unwrap();
+        collect(&l.cfg, &l.paths, 7, 1, &Outcome::Changed { files: 1, text: String::new() }, false).unwrap();
         assert_eq!(run(git(repo).args(["show", "colla/7:new.c"])).unwrap(), "做到一半");
         assert_eq!(run(git(repo).args(["show", "colla/7:a.c"])).unwrap(), "改好了");
+    }
+
+    /// 交回前檢查發生在 tidy 之前，這時 refs/colla/N 還指著起點。
+    #[test]
+    fn recheck_reads_the_result_while_the_keep_ref_exists() {
+        let l = lab(100);
+        let mut d = draft(&[]);
+        d.prompt = "改 a.c\n---\nkind: change\nproject: uart\nmay_change: [a.c]\nchecks:\n  - run: cat a.c\n    expect: 改好了\n    proves: [R1]\n---\n改檔\n".into();
+        pack(&l.cfg, &l.paths, Some(&l.project), None, &d, "t1").unwrap();
+        rename(&l.paths, "t1", "7").unwrap();
+        handover(&l.cfg, &l.paths, 7, 1, "ben").unwrap();
+        work(&l, &l.root.join("ben"));
+        collect(&l.cfg, &l.paths, 7, 1, &Outcome::Changed { files: 1, text: String::new() }, true).unwrap();
+        let repo = Path::new(&l.project.path);
+        assert!(git(repo).args(["show-ref", "-q", "--verify", "refs/colla/7"]).status().unwrap().success());
+        let text = fs::read_to_string(l.paths.result(7)).unwrap();
+        assert!(text.contains("交回前檢查通過"), "{text}");
+        assert_eq!(run(git(repo).args(["show", "refs/heads/colla/7:a.c"])).unwrap(), "改好了");
     }
 
     #[test]
@@ -747,10 +896,10 @@ mod tests {
         let out = exchange(&l.cfg, 7, 1).join("out/result.bundle");
         run(plain_git(&other).args(["bundle", "create", "-q"]).arg(&out).arg("colla-result")).unwrap();
         let changed = Outcome::Changed { files: 1, text: String::new() };
-        assert!(collect(&l.cfg, &l.paths, 7, 1, &changed).is_err());
+        assert!(collect(&l.cfg, &l.paths, 7, 1, &changed, false).is_err());
         // 或是放一個指向派工者私人檔案的捷徑
         fs::remove_file(&out).unwrap();
         std::os::unix::fs::symlink(l.root.join("uart/secret.key"), &out).unwrap();
-        assert!(collect(&l.cfg, &l.paths, 7, 1, &changed).is_err());
+        assert!(collect(&l.cfg, &l.paths, 7, 1, &changed, false).is_err());
     }
 }

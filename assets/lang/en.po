@@ -642,8 +642,8 @@ msgstr "Find files {}"
 msgid "跑 {}"
 msgstr "Run {}"
 
-msgid "照說明改好了，make test 全部通過。（示範內容）"
-msgstr "Changed as described, and make test passes. (demo content)"
+msgid "---\nhandoff: 1\nbrief: 1.1\nresult: done\nrequirements: R1=met\n---\n## 改了什麼\n照說明改好了。\n## 證據\nR1 echo ok 看到 ok\n## 自己決定的事\n沒有。\n## 和交接單不同的地方\n沒有。\n## 還沒做\n沒有。\n## 人工驗收\n沒有。\n"
+msgstr "---\nhandoff: 1\nbrief: 1.1\nresult: done\nrequirements: R1=met\n---\n## What changed\nChanged as described.\n## Evidence\nR1 echo ok showed ok\n## Decisions\nNone.\n## Differences from the brief\nNone.\n## Not done\nNone.\n## Manual checks\nNone.\n"
 
 msgid "在 src/uart.c 的 uart_init()，UART_RTO 設成 32 個 bit time。\n鮑率 115200 時大約是 278 µs，之後沒收到新資料就會觸發。"
 msgstr "In uart_init() in src/uart.c. UART_RTO is set to 32 bit times.\nAt 115200 baud that is about 278 µs. It fires when no new data arrives within that time."
@@ -1027,9 +1027,6 @@ msgstr "Only answer the question. Do not change any files."
 
 msgid "直接修改檔案就好，不必 commit，也不能 push。"
 msgstr "Just edit the files. There is no need to commit, and you cannot push."
-
-msgid "完成後用幾句話說明改了什麼、怎麼驗證，以及還有什麼沒做完。"
-msgstr "When you are done, say in a few sentences what you changed, how to verify it, and what is still open."
 
 msgid "請使用這些 skill：{}"
 msgstr "Use these skills: {}"
@@ -1860,9 +1857,6 @@ msgstr "This agent is not working in a git repo, so it cannot be handed over"
 
 msgid "先登記這個專案，同事才拿得到。登記之後再點一次「請同事接手」"
 msgstr "Add this project first so your coworker can get it. Then click “Hand over” again"
-
-msgid "{}\n\n我的 agent 做到一半，改好的部分都在這份專案裡。先看 git log 了解做到哪裡，再接著做完。"
-msgstr "{}\n\nMy agent did part of this. What it finished is in this project. Read git log to see how far it got, then finish the rest."
 
 msgid "這個資料夾已經有 agent 在用，所以開在獨立副本裡"
 msgstr "Another agent already works in this folder, so this one gets a separate copy"
@@ -3003,6 +2997,9 @@ msgstr "  colla do @pool \"task\" -p PROJECT       have files edited, @pool is d
 msgid "  colla jobs / show / next / give / cancel"
 msgstr "  colla jobs / show / next / give / cancel"
 
+msgid "  colla return 18 原因               退回已交回的改檔，同一件接著做"
+msgstr "  colla return 18 REASON             send a finished edit back on the same job"
+
 msgid "  colla approve / decline            別人請你幫忙的事"
 msgstr "  colla approve / decline            when others ask for your help"
 
@@ -3194,9 +3191,6 @@ msgstr "Decline a job from someone else"
 
 msgid "對方會看到的原因"
 msgstr "The reason, they will see it"
-
-msgid "派出待命中的工作"
-msgstr "Send a job that is on hold"
 
 msgid "改派給別人（@pool 是捐贈池）"
 msgstr "Give a job to someone else (@pool is donated quota)"
@@ -3491,3 +3485,307 @@ msgstr "#{} was not finished"
 
 msgid "#{} 好了"
 msgstr "#{} is done"
+
+
+msgid "把 CLAUDE.md 改成只留一行 @AGENTS.md"
+msgstr "Change CLAUDE.md so it only keeps one line: @AGENTS.md"
+
+msgid "AGENTS.md 和 CLAUDE.md 沒有衝突"
+msgstr "AGENTS.md and CLAUDE.md do not conflict"
+
+msgid ""
+"---\n"
+"handoff: 1\n"
+"brief: 1.1\n"
+"state: ready\n"
+"---\n"
+"## 我的理解\n"
+"照交接單做。\n"
+"## 做法\n"
+"改指定的檔。\n"
+"## 假設\n"
+"沒有。\n"
+"## 問題\n"
+"沒有。\n"
+""
+msgstr ""
+"---\n"
+"handoff: 1\n"
+"brief: 1.1\n"
+"state: ready\n"
+"---\n"
+"## Understanding\n"
+"Follow the brief.\n"
+"## Plan\n"
+"Change the named files.\n"
+"## Assumptions\n"
+"None.\n"
+"## Questions\n"
+"None.\n"
+""
+
+msgid ""
+"---\n"
+"kind: change\n"
+"project: demo\n"
+"may_change: [src, README.md]\n"
+"checks:\n"
+"  - run: echo ok\n"
+"    expect: ok\n"
+"    proves: [R1]\n"
+"---\n"
+"## 目標\n"
+"完成這次修改\n"
+"## Requirement\n"
+"- R1 必須完成這次修改\n"
+""
+msgstr ""
+"---\n"
+"kind: change\n"
+"project: demo\n"
+"may_change: [src, README.md]\n"
+"checks:\n"
+"  - run: echo ok\n"
+"    expect: ok\n"
+"    proves: [R1]\n"
+"---\n"
+"## Goal\n"
+"Finish this change\n"
+"## Requirement\n"
+"- R1 must finish this change\n"
+""
+
+msgid "工作內容裡沒有交接單"
+msgstr "The job text has no brief"
+
+msgid "一張交接單最多帶 {} 個 skill"
+msgstr "A brief can carry at most {} skills"
+
+msgid "改檔要附交接單。第一行寫標題，後面貼 brief.md"
+msgstr "A change job needs a brief. Put the title on the first line, then brief.md"
+
+msgid "交接單缺少 kind，或 kind 不是 ask 或 change"
+msgstr "The brief is missing kind, or kind is not ask or change"
+
+msgid "改檔的交接單 kind 必須是 change"
+msgstr "A change brief must have kind: change"
+
+msgid "唯讀提問不能用 kind: change 的交接單"
+msgstr "A read-only question cannot use a kind: change brief"
+
+msgid "交接單缺少問題"
+msgstr "The brief is missing the question"
+
+msgid "交接單缺少 project"
+msgstr "The brief is missing project"
+
+msgid "交接單缺少 may_change"
+msgstr "The brief is missing may_change"
+
+msgid "交接單缺少 checks"
+msgstr "The brief is missing checks"
+
+msgid "目標"
+msgstr "Goal"
+
+msgid "交接單缺少目標"
+msgstr "The brief is missing the goal"
+
+msgid "交接單缺少 Requirement"
+msgstr "The brief is missing Requirement"
+
+msgid "checks 第 {} 項要寫 run 或 manual"
+msgstr "checks item {} needs run or manual"
+
+msgid "run 缺少 expect：{}"
+msgstr "run is missing expect: {}"
+
+msgid "checks 第 {} 項缺少 proves"
+msgstr "checks item {} is missing proves"
+
+msgid "{} 沒有驗收方式"
+msgstr "{} has no check"
+
+msgid "改了什麼"
+msgstr "What changed"
+
+msgid "證據"
+msgstr "Evidence"
+
+msgid "還沒做"
+msgstr "Not done yet"
+
+msgid ""
+"派出前檢查：指令跑不起來：{}\n"
+"{}"
+msgstr ""
+"Pre-dispatch check: the command cannot run: {}\n"
+"{}"
+
+msgid ""
+"派出前檢查：起點結果不符合 expect：{}\n"
+"要看到：{}\n"
+"實際：{}"
+msgstr ""
+"Pre-dispatch check: the start result does not match expect: {}\n"
+"Need: {}\n"
+"Got: {}"
+
+msgid "{}  起點：{} → 現在：{}"
+msgstr "{}  start: {} → now: {}"
+
+msgid "符合 expect"
+msgstr "matches expect"
+
+msgid "不符合 expect"
+msgstr "does not match expect"
+
+msgid "改動範圍  {} 個檔案，都在 may_change 裡"
+msgstr "Scope  {} files, all inside may_change"
+
+msgid "改動範圍  超出：{}"
+msgstr "Scope  outside: {}"
+
+msgid "新測試放到起點上  沒有新測試檔"
+msgstr "New tests on the start commit  no new test file"
+
+msgid "新測試放到起點上  {} 沒有失敗，證明不了新行為"
+msgstr "New tests on the start commit  {} did not fail, so it does not prove the new behavior"
+
+msgid "新測試放到起點上  失敗，符合預期"
+msgstr "New tests on the start commit  failed, as expected"
+
+msgid "既有的測試  沒有改動"
+msgstr "Existing tests  unchanged"
+
+msgid "既有的測試  被改或刪：{}"
+msgstr "Existing tests  changed or deleted: {}"
+
+msgid "成果報告缺少：{}"
+msgstr "The report is missing: {}"
+
+msgid "交回前檢查沒有全部通過"
+msgstr "The pre-return checks did not all pass"
+
+msgid "交回前檢查通過"
+msgstr "The pre-return checks passed"
+
+msgid "SKILL.md 超過 {} 行"
+msgstr "SKILL.md is longer than {} lines"
+
+msgid "有 AGENTS.md 時，CLAUDE.md 應只留一行 @AGENTS.md"
+msgstr "When AGENTS.md exists, CLAUDE.md should only keep one line: @AGENTS.md"
+
+msgid "結束代碼 0"
+msgstr "exit code 0"
+
+msgid "只有已交回的改檔工作可以退回"
+msgstr "Only a returned change job can be sent back"
+
+msgid "退回最多兩輪"
+msgstr "A job can be sent back at most twice"
+
+msgid "退回第 {} 輪：{}"
+msgstr "Return round {}: {}"
+
+msgid "退回：{}"
+msgstr "Returned: {}"
+
+msgid "理解確認已交回，看過之後執行 colla next"
+msgstr "The readback is in. After you read it, run colla next"
+
+msgid "這是改檔前的理解確認。用下面格式回答："
+msgstr "This is the readback before editing. Answer in this format:"
+
+msgid ""
+"---\n"
+"handoff: 1\n"
+"brief: 編號.rev\n"
+"state: waiting 或 ready\n"
+"---\n"
+"## 我的理解\n"
+"## 做法\n"
+"## 假設\n"
+"## 問題"
+msgstr ""
+"---\n"
+"handoff: 1\n"
+"brief: id.rev\n"
+"state: waiting or ready\n"
+"---\n"
+"## Understanding\n"
+"## Plan\n"
+"## Assumptions\n"
+"## Questions"
+
+msgid "只改交接單 may_change 裡的路徑。"
+msgstr "Only change paths listed in may_change."
+
+msgid "完成後用成果報告格式回答："
+msgstr "When finished, answer in the report format:"
+
+msgid ""
+"---\n"
+"handoff: 1\n"
+"brief: 編號.rev\n"
+"result: done 或 partial 或 blocked\n"
+"requirements: R1=met\n"
+"---\n"
+"## 改了什麼\n"
+"## 證據\n"
+"## 自己決定的事\n"
+"## 和交接單不同的地方\n"
+"## 還沒做\n"
+"## 人工驗收"
+msgstr ""
+"---\n"
+"handoff: 1\n"
+"brief: id.rev\n"
+"result: done or partial or blocked\n"
+"requirements: R1=met\n"
+"---\n"
+"## What changed\n"
+"## Evidence\n"
+"## Decisions\n"
+"## Differences from the brief\n"
+"## Not done yet\n"
+"## Manual check"
+
+msgid "無法取出檢查用的副本"
+msgstr "Could not export a copy for the checks"
+
+msgid "找不到結果 branch"
+msgstr "Could not find the result branch"
+
+msgid "等你看理解確認"
+msgstr "waiting for your readback review"
+
+msgid ""
+"{}\n"
+"\n"
+"我的 agent 做到一半，改好的部分都在這份專案裡。先看 git log 了解做到哪裡，再接著做完。\n"
+"最後輸出：可用 colla peek {} 查看。\n"
+"進度：{}\n"
+"驗收：請重跑交接單裡的 run，核對 expect。"
+msgstr ""
+"{}\n"
+"\n"
+"My agent stopped halfway. The changes so far are in this project. Read git log, then finish the work.\n"
+"Last output: see colla peek {}.\n"
+"Progress: {}\n"
+"Checks: rerun each run in the brief and match expect."
+
+msgid "派出待命中的工作，或確認理解確認後繼續改檔"
+msgstr "Start a held job, or continue a change after you confirm the readback"
+
+msgid "退回已交回的改檔工作，同一件接著做"
+msgstr "Send a returned change job back so the same job continues"
+
+msgid "工作的編號"
+msgstr "Job number"
+
+msgid "看到什麼、應該是什麼"
+msgstr "What you saw, and what it should be"
+
+msgid "brief 寫 {}"
+msgstr "Write brief as {}"

@@ -413,14 +413,23 @@ pub fn pretend(o: &Offer, cfg: &Config, stop: &AtomicBool, say: &mut dyn FnMut(S
         say(s);
     }
     match o.mode {
+        Mode::Ask if o.prompt.contains("kind: change") => Outcome::Answered {
+            text: tl("---\nhandoff: 1\nbrief: 1.1\nstate: ready\n---\n## 我的理解\n照交接單做。\n## 做法\n改指定的檔。\n## 假設\n沒有。\n## 問題\n沒有。\n"),
+        },
         Mode::Ask => Outcome::Answered { text: answer(&o.prompt) },
         Mode::Edit => match job::rehearse(cfg, o) {
-            Ok(files) => {
-                Outcome::Changed { files, text: tl("照說明改好了，make test 全部通過。（示範內容）") }
-            }
+            Ok(files) => Outcome::Changed {
+                files,
+                text: tl("---\nhandoff: 1\nbrief: 1.1\nresult: done\nrequirements: R1=met\n---\n## 改了什麼\n照說明改好了。\n## 證據\nR1 echo ok 看到 ok\n## 自己決定的事\n沒有。\n## 和交接單不同的地方\n沒有。\n## 還沒做\n沒有。\n## 人工驗收\n沒有。\n"),
+            },
             Err(e) => Outcome::Failed { reason: format!("{e:#}") },
         },
     }
+}
+
+fn demo_brief(title: &str, project: &str) -> String {
+    let body = tl("---\nkind: change\nproject: demo\nmay_change: [src, README.md]\nchecks:\n  - run: echo ok\n    expect: ok\n    proves: [R1]\n---\n## 目標\n完成這次修改\n## Requirement\n- R1 必須完成這次修改\n");
+    format!("{title}\n{}", body.replace("project: demo", &format!("project: {project}")))
 }
 
 fn answer(prompt: &str) -> String {
@@ -466,7 +475,7 @@ fn direct(cues: &[Sender<Cue>], me: &str) {
     wait(2);
     ask(cathy, "uart", Some("ben"), "uart-fw", Mode::Ask, tl("RX timeout 是在哪裡設定的？"));
     wait(4);
-    ask(dylan, LOBBY, None, "bsp", Mode::Edit, tl("把 spi driver 裡的 magic number 換成巨集"));
+    ask(dylan, LOBBY, None, "bsp", Mode::Edit, demo_brief(&tl("把 spi driver 裡的 magic number 換成巨集"), "bsp"));
     wait(5);
     ask(
         amy,
@@ -474,10 +483,13 @@ fn direct(cues: &[Sender<Cue>], me: &str) {
         Some(me),
         "boot-rom",
         Mode::Edit,
-        format!(
-            "{}\n\n{}",
-            tl("幫 CRC 檢查補上單元測試"),
-            tl("至少包含空映像、最後一個位元組錯誤，以及長度不是 4 的倍數。")
+        demo_brief(
+            &format!(
+                "{}\n\n{}",
+                tl("幫 CRC 檢查補上單元測試"),
+                tl("至少包含空映像、最後一個位元組錯誤，以及長度不是 4 的倍數。")
+            ),
+            "boot-rom",
         ),
     );
     wait(3);
@@ -492,7 +504,7 @@ fn direct(cues: &[Sender<Cue>], me: &str) {
         }
         ask(dylan, "uart", Some("cathy"), "uart-fw", Mode::Ask, turns[i % turns.len()].clone());
         wait(20);
-        ask(cathy, LOBBY, Some("ben"), "bsp", Mode::Edit, tl("整理 gpio 初始化，把重複的設定抽成表格"));
+        ask(cathy, LOBBY, Some("ben"), "bsp", Mode::Edit, demo_brief(&tl("整理 gpio 初始化，把重複的設定抽成表格"), "bsp"));
         wait(45);
         say(dylan, LOBBY, tl("收到，謝謝"));
         wait(30);

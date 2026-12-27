@@ -8,7 +8,7 @@ use unicode_width::UnicodeWidthChar;
 use crate::lang::{later, tr, Lang};
 
 /// node 與 hub 之間的訊息版本。兩邊不同就拒絕連線，並提示使用者更新。
-pub const PROTO: u32 = 1;
+pub const PROTO: u32 = 2;
 /// 一開始就有的頻道。名稱存在資料庫裡，所以每個語言都一樣，顯示時才翻譯。
 pub const LOBBY: &str = later!("大廳");
 /// 畫面、指令列與自己的 node 之間的版本。
@@ -140,6 +140,8 @@ pub enum Label {
     NoChange,
     Failed,
     Cancelled,
+    /// 理解確認之後，等派工者看過
+    Waiting,
 }
 
 impl Label {
@@ -157,6 +159,7 @@ impl Label {
             Label::NoChange => tr("沒有改動"),
             Label::Failed => tr("失敗"),
             Label::Cancelled => tr("已取消"),
+            Label::Waiting => tr("等你看理解確認"),
         }
     }
 }
@@ -355,6 +358,11 @@ pub enum ToHub {
     Cancel {
         job: i64,
     },
+    /// 退回同一件改檔工作，沿用同一個編號和 branch
+    Return {
+        job: i64,
+        reason: String,
+    },
     Answer {
         job: i64,
         attempt: u32,
@@ -474,6 +482,9 @@ pub enum ToNode {
         by: String,
         repo: Option<String>,
         outcome: Outcome,
+        /// 理解確認取回後還要留著打包內容，才能接著改檔
+        #[serde(default)]
+        keep: bool,
     },
     Log {
         job: i64,
@@ -786,6 +797,10 @@ pub enum ToLocal {
     },
     Cancel {
         job: i64,
+    },
+    Return {
+        job: i64,
+        reason: String,
     },
     Approve {
         job: i64,
